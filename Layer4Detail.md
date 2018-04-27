@@ -23,6 +23,7 @@ bit-0  payload
 
 Since the maximum length of a trailer is 4 packets, there are 12 out-of-band signal packets available for assignment. 
 
+```
 0011 0000 xxxx xxxx - Not an out-of-band signal. This is the first packet of the trailer.
 0011 0001 xxxx xxxx - Not an out-of-band signal. This is the first packet of the trailer.
 0011 0010 xxxx xxxx - Not an out-of-band signal. This is the first packet of the trailer.
@@ -39,3 +40,4 @@ Since the maximum length of a trailer is 4 packets, there are 12 out-of-band sig
 0011 1101 xxxx xxxx - Unassigned.
 0011 1110 xxxx xxxx - Unassigned.
 0011 1111 xxxx xxxx - Abort. The current message MUST be aborted and MUST be ignored.
+```
