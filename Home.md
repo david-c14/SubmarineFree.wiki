@@ -1,3 +1,5 @@
-Welcome to the SubmarineFree wiki!
+# Welcome to the SubmarineFree wiki!
 
-[Proposal for intra-module communication protocol](Torpedo)
+## [Manual](Manual/Index)
+
+## [Proposal for intra-module communication protocol](Torpedo)
