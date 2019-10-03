@@ -8,7 +8,7 @@ Furthermore rather than calculated sin(x) where x is in radians. We can calculat
 
 After modulation, we subtract 0.5f from the input value x. This shifts the range of the calculation to -0.5 ≤ x < 0.5 turns, (π ≤ x < π radians), and compensate for that by flipping the result of the calculation, or better yet flipping the sign of the coefficients.
 
-The first 12 coefficients are:
+The first 12 coefficients (2ⁿπⁿ/n!) are:
 ```
 6.283185307179590
 19.739208802178700
