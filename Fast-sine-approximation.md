@@ -8,7 +8,7 @@ Furthermore rather than calculated sin(x) where x is in radians. We can calculat
 
 After modulation, we subtract 0.5f from the input value x. This shifts the range of the calculation to -0.5 ≤ x < 0.5 turns, (π ≤ x < π radians), and compensate for that by flipping the result of the calculation, or better yet flipping the sign of the coefficients.
 
-The at a limit of π/4, the error for 4 terms is no more that the magnitude of the 5th term evaluated at the limit. For the sine calculation that upper error bound is 3.13362E-07. 
+At a limit of π/4, the error for 4 terms is no more that the magnitude of the 5th term evaluated at the limit. For the sine calculation that upper error bound is 3.13362E-07. 
 
 If we want to acheive the same low error level at -π ≤ x < π as is acheived for -π/4 ≤ x < π/4, then we need to include terms upto the 15th or 16th order coefficient. I.e 8 terms.  The magnitude of the 9th term at π is 7.95205E-07
 
