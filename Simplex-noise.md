@@ -31,3 +31,8 @@ y *= sqrt(3)
 ```
 
 obviously sqrt(3) and its inverse should be pre-calculated.
+
+
+Work with a path through the square grid. Calculate the distance vectors between the point of interest on the path, and the 4 surrounding corners. Then these distance vectors can be inverse transformed to take them to the simplex grid, allowing ease function (if relevant) and gradient dot product calculation. comparison of the non-integer parts of the untransformed point co-ordinates can determine which simplex is relevant and therefore which 3 of the 4 contributions to include.
+
+Above assumes that we are using SSE and the cost of calculating 4 distance vectors and dot products is negligible over calculating 3. Therefore the simplex dissection can be done at the end.  If not using SSE, do the simplex dissection at the beginning.
