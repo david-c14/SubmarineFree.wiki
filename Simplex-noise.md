@@ -3,7 +3,7 @@
 However for my limited simplex space, it would be easier to start with a nominally square grid, and treat it as a simplex grid for just some parts of the algorithm. 
 
 Therefore, instead of the standard skew transform which adding to both x and y a factor of `(sqrt 3 - 1)/2 * (x + y)`
-Instead a transform from a simplex grid aligned on the square grid x axis.
+we can transform from a simplex grid aligned on the square grid x axis.
 
 ```
 x => x + y/sqrt(3)
