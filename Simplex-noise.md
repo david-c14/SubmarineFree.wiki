@@ -38,3 +38,21 @@ Work with a path through the square grid. Calculate the distance vectors between
 Above assumes that we are using SSE and the cost of calculating 4 distance vectors and dot products is negligible over calculating 3. Therefore the simplex dissection can be done at the end.  If not using SSE, do the simplex dissection at the beginning.
 
 In fact. Since the contribution of any node should drop to zero before reaching the edge of any of its adjacent simplices, we can avoid the dissection altogether. For a point in the upper simplex of the nominal square, the contribution of the furthest node of the lower simplex is zero (strictly less than zero but clamped to zero) so it simply washes away.
+
+## Contribution tends to zero
+
+The algorithm requires that the contribution of a kernel to the final summation drops to zero before the kernel crosses the boundary into another simplex. The classic algorithm uses a term based on this:
+
+```
+t0 = 0.5 - (x * x + y * y)
+```
+
+This is clamped to be greater than zero.   The key here is that x * x + y * y is the square of the magnitude of the distance vector. At the closest point, the simplex boundary is `sqrt(3)/2` from the opposite vertex (the center of the kernel); so the square of the magnitude is `3/4`.  If we want to clamp this appropriately, then our modified term becomes:
+
+```
+t0 = 0.75 - (x * x + y * y)
+```
+
+We should regard it's maximum value as 0.75, and since the square of the square of this will be multiplied by the dot product of the displacement vector and the gradient vector: then the final scaling factor will be considerably smaller than the 70 found in the original algorithm.
+
+I'm currently unsure of the appropriate adjustment. I think either a factor of 5 or 3.375
