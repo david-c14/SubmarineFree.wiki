@@ -293,3 +293,7 @@ curl -i \
 - extract information from the plugin.json file in our plugin repository
 - make a new zipfile containing the assets and all three executable files from the `dist` directory
 - finally we upload that new zipfile also onto the release.
+
+## conclusion
+
+This is just one example of a workflow, and is very specific to my desire to build all the platform specific builds of my plugin. All of the necessary files can be found in my [repository](https://github.com/david-c14/SubmarineFree/tree/develop/.github).
