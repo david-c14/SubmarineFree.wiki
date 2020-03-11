@@ -297,3 +297,5 @@ curl -i \
 ## conclusion
 
 This is just one example of a workflow, and is very specific to my desire to build all the platform specific builds of my plugin. All of the necessary files can be found in my [repository](https://github.com/david-c14/SubmarineFree/tree/develop/.github).
+
+Thanks once again to [dewb](https://github.com/Dewb) for the head-start
