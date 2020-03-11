@@ -110,3 +110,43 @@ jobs:
     - name: upload zip
       run: sh ./.github/actions/upload_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
 ```
+
+The ```jobs``` section of the file lists the jobs that we want to run. Each job runs independently in it's own virtual machine. By default they can run in parallel. There are 4 jobs in this workflow, called ```buildLinux```, ```buildWindows```, ```buildOsx``` and ```combineDist```. I let the first 3 run in parallel, and then we'll see later that combineDist waits for the first 3 to complete before starting.
+
+Each job has a job_id in the yaml file e.g. ```buildLinux``` and it also has a display name given by the ```name``` property; e.g. ```Build Linux```
+
+The ```runs-on``` property tells GitHub which virtual environment to run it on. GitHub provides a handful of different operating system environments including versions of Ubuntu, Microsoft Windows and macOS
+
+The job is then broken down into steps, each of which is run sequentially. By default if any step fails, the workflow job will fail.
+
+Each step can have a display name. In this example I've not given a name to the first step. That first step is an action in a public repository. The ```uses``` property specifies the action as ```actions/checkout``` and also that we should use the version of ```actions/checkout``` from the head of ```master``` branch. An action specification will usually include some sort of version specifier, which could be a branch, tag or commit id. For a publicly available action like this, the author will usually recommend which version to use. The ```actions/checkout@master``` action downloads a repository into a working directory in the virtual machine; by default it will download the version of the repository associated with the event that triggered the workflow. So in this case where I am triggering the workflow on the publication of a release, it will be the version of the repository whose tag is associated with that release.
+
+There are two further steps in this job and these are both non-public actions local to this repository. I'll tackle them one at a time.
+
+## 'Build Linux' action
+
+The ```Build Linux``` action, found in the directory ```/.github/actions/build_linux``` is a [Docker](https://www.docker.com/) action and I am using it with the ```uses``` property as I did for the checkout action. I have not specified a version for it, because I'm not asking GitHub to retrieve it from a public repository. Instead I'm specifying the path to it. The checkout action has already pulled it down into the working directory structure.
+
+Looking a the ```/.github/actions/build_linux``` directory we can see two files, a dockerfile and a shell script. The presence of the dockerfile is what informs GitHub as to what should be done with this action. I've simply specified the directory in the ```uses``` property, and GitHub is having to figure out what is necessary.
+
+```Dockerfile
+FROM ubuntu:16.04
+
+LABEL "com.github.actions.name"="VCVRackPluginBuilder-Linux"
+LABEL "com.github.actions.description"="Builds a VCV Rack plugin for Linux"
+LABEL "com.github.actions.icon"="headphones"
+LABEL "com.github.actions.color"="purple"
+
+LABEL "repository"="TBD"
+LABEL "homepage"="TBD"
+LABEL "maintainer"="dewb"
+
+RUN apt-get update
+RUN apt-get install -y build-essential cmake curl gcc g++ git make tar unzip zip libgl1-mesa-dev libglu1-mesa-dev jq
+
+ADD entrypoint.sh /entrypoint.sh
+RUN chmod a+x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+```
+
