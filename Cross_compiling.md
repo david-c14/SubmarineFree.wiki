@@ -214,6 +214,80 @@ curl -i \
 
 The script uses curl to call the [GitHub api](https://developer.github.com/v3/) to get details of the release that I just published. The ```GITHUB_REF``` environment variable contains the ref relevant to the event that triggered the workflow. 
 
-I use ```jq``` to extract the upload url from the api reponse.
+I use [```jq```](https://stedolan.github.io/jq/) to extract the upload url from the api reponse.
 
 Then I can make a second call to the api to post the zip file onto the release.
+
+## building the other platforms
+
+The second and third jobs work in an almost identical fashion to build the distribution for Microsoft Windows and for macOS. In both cases I have used a linux virtual machine, a linux Docker image and cross compilation tools to do the building. It would be entirely possible to do native compilation using the Microsoft Windows and macOS virtual machines available to GitHub actions, but if you are using a professional GitHub subscription, you need to pay for the use of the virtual machines, and the linux machines are cheaper.
+
+## combining the distributions
+
+The final job in the yaml file combines the three distribution zipfiles into a single multi-platform distribution.
+
+```yaml
+ combineDist:
+    name: Combine Distributions
+    runs-on: ubuntu-latest
+    needs: [buildLinux, buildWindows, buildOsx]
+    steps:
+    - uses: actions/checkout@master
+    - name: combine zip
+      run: sh ./.github/actions/combine_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
+```
+
+The `needs` property indicates that this job is dependent on the three earlier build jobs. Although the three build jobs will run in parallel, this combine job will not start until all the builds have completed. Again we checkout the repository using the `actions/checkout@master` action. Then we run a shell script to do the work.
+
+```sh
+#!/bin/sh
+
+set -eu
+
+GITHUB_API_URL=https://api.github.com
+
+GITHUB_TOKEN=$1
+
+curl -o release.json \
+    --header "Authorization: token ${GITHUB_TOKEN}" \
+    --request GET \
+    ${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/releases/${GITHUB_REF#"refs/"}
+
+UPLOAD_URL=$(jq -r .upload_url release.json)
+
+DOWNLOAD_LIST=$(jq -r ".assets | .[] | .url" release.json)
+
+rm release.json
+
+mkdir dist
+
+echo "$DOWNLOAD_LIST" | while IFS= read -r line 
+do 
+	curl -L -o $(basename $line).zip --header "Authorization: token ${GITHUB_TOKEN}" --header "Accept: application/octet-stream" --request GET $line
+	unzip -o $(basename $line).zip -d dist
+	rm $(basename $line).zip
+done
+
+PLUGIN_BUILD_SLUG=$(jq -r .slug plugin.json)
+PLUGIN_BUILD_NAME=${PLUGIN_BUILD_SLUG}-$(jq -r .version plugin.json)
+cd dist 
+zip -q -9 -r ${PLUGIN_BUILD_NAME}.zip ./${PLUGIN_BUILD_SLUG}
+cd ..
+
+ASSET_PATH=$(ls dist/*.zip)
+
+curl -i \
+    --header "Authorization: token ${GITHUB_TOKEN}" \
+    --header "Content-Type: application/zip" \
+    --request POST \
+    --data-binary @"${ASSET_PATH}" \
+    ${UPLOAD_URL%"{?name,label\}"}?name=${ASSET_PATH#"dist/"}
+```
+
+- Once again we use curl to retrieve the details of the release from the GitHub api.
+- extract the upload url, and a list of existing assets (the three previously uploaded zipfiles)
+- create a `dist` directory
+- download each of the existing assets and unzip them into the `dist` directory
+- extract information from the plugin.json file in our plugin repository
+- make a new zipfile containing the assets and all three executable files from the `dist` directory
+- finally we upload that new zipfile also onto the release.
