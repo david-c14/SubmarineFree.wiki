@@ -8,6 +8,8 @@ Getting an plugin into the vcv library means that it will be automatically built
 
 In this article I discuss what I have working in my projects, how they do their job, and what options you have if you want to do something similar, but perhaps not identical.
 
+Not all of this work is my own. Obviously I've relied on other people's examples to get to grips with the GitHub actions syntax, and the GitHub api. Most importantly, the Docker images that I use came from [dewb](https://github.com/Dewb/monome-rack/tree/master/.github) following a suggestion that he made on the VCVRack community forums. I wouldn't have got anywhere without those. Thank you.
+
 ## background
 
 GitHub actions are CI/CD tools. They provide virtual machines and script runners that can perform build, test and other operations on the contents of your repositories. Typically they start automatically in response to certain triggers, and they run non-interactively until they either complete successfully, or get stopped by something like a compilation error.
@@ -90,9 +92,9 @@ env:
   RACK_SDK_VERSION: 1.1.6
 ```
 
-At the top we have the triggers for this workflow. The workflow will run when a ```release``` event occurs, and we have specifically filtered that to a subset of just ```published```. So this will run when I publish a release; either by changing the state of a release to publish, or I create it in the published state.
+At the top we have the triggers for this workflow. The workflow will run when a `release` event occurs, and we have specifically filtered that to a subset of just `published`. So this will run when I publish a release; either by changing the state of a release to publish, or I create it in the published state.
 
-We give the workflow a name ```Release``` which is the internal name that the GitHub actions system will know it by. The actual file name of the yaml file is irrelevant to the workflow engine, this internal name is important.
+We give the workflow a name `Release` which is the internal name that the GitHub actions system will know it by. The actual file name of the yaml file is irrelevant to the workflow engine, this internal name is important.
 
 Finally in this section I have defined an environment variable which I will use in several steps. Environment variables can be also be defined per job or per step if they have a more limited scope.
 
@@ -111,23 +113,23 @@ jobs:
       run: sh ./.github/actions/upload_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The ```jobs``` section of the file lists the jobs that we want to run. Each job runs independently in it's own virtual machine. By default they can run in parallel. There are 4 jobs in this workflow, called ```buildLinux```, ```buildWindows```, ```buildOsx``` and ```combineDist```. I let the first 3 run in parallel, and then we'll see later that combineDist waits for the first 3 to complete before starting.
+The `jobs` section of the file lists the jobs that we want to run. Each job runs independently in it's own virtual machine. By default they can run in parallel. There are 4 jobs in this workflow, called``buildLinux`, `buildWindows`, `buildOsx` and `combineDist`. I let the first 3 run in parallel, and then we'll see later that combineDist waits for the first 3 to complete before starting.
 
-Each job has a job_id in the yaml file e.g. ```buildLinux``` and it also has a display name given by the ```name``` property; e.g. ```Build Linux```
+Each job has a job_id in the yaml file e.g. `buildLinux` and it also has a display name given by the `name` property; e.g. `Build Linux`
 
-The ```runs-on``` property tells GitHub which virtual environment to run it on. GitHub provides a handful of different operating system environments including versions of Ubuntu, Microsoft Windows and macOS
+The `runs-on` property tells GitHub which virtual environment to run it on. GitHub provides a handful of different operating system environments including versions of Ubuntu, Microsoft Windows and macOS
 
 The job is then broken down into steps, each of which is run sequentially. By default if any step fails, the workflow job will fail.
 
-Each step can have a display name. In this example I've not given a name to the first step. That first step is an action in a public repository. The ```uses``` property specifies the action as ```actions/checkout``` and also that we should use the version of ```actions/checkout``` from the head of ```master``` branch. An action specification will usually include some sort of version specifier, which could be a branch, tag or commit id. For a publicly available action like this, the author will usually recommend which version to use. The ```actions/checkout@master``` action downloads a repository into a working directory in the virtual machine; by default it will download the version of the repository associated with the event that triggered the workflow. So in this case where I am triggering the workflow on the publication of a release, it will be the version of the repository whose tag is associated with that release.
+Each step can have a display name. In this example I've not given a name to the first step. That first step is an action in a public repository. The `uses` property specifies the action as `actions/checkout` and also that we should use the version of `actions/checkout` from the head of `master` branch. An action specification will usually include some sort of version specifier, which could be a branch, tag or commit id. For a publicly available action like this, the author will usually recommend which version to use. The `actions/checkout@master` action downloads a repository into a working directory in the virtual machine; by default it will download the version of the repository associated with the event that triggered the workflow. So in this case where I am triggering the workflow on the publication of a release, it will be the version of the repository whose tag is associated with that release.
 
 There are two further steps in this job and these are both non-public actions local to this repository. I'll tackle them one at a time.
 
 ## 'Build Linux' action
 
-The ```Build Linux``` action, found in the directory ```/.github/actions/build_linux``` is a [Docker](https://www.docker.com/) action and I am using it with the ```uses``` property as I did for the checkout action. I have not specified a version for it, because I'm not asking GitHub to retrieve it from a public repository. Instead I'm specifying the path to it. The checkout action has already pulled it down into the working directory structure.
+The `Build Linux` action, found in the directory `/.github/actions/build_linux` is a [Docker](https://www.docker.com/) action and I am using it with the `uses` property as I did for the checkout action. I have not specified a version for it, because I'm not asking GitHub to retrieve it from a public repository. Instead I'm specifying the path to it. The checkout action has already pulled it down into the working directory structure.
 
-Looking a the ```/.github/actions/build_linux``` directory we can see two files, a dockerfile and a shell script. The presence of the dockerfile is what informs GitHub as to what should be done with this action. I've simply specified the directory in the ```uses``` property, and GitHub is having to figure out what is necessary.
+Looking a the `/.github/actions/build_linux` directory we can see two files, a dockerfile and a shell script. The presence of the dockerfile is what informs GitHub as to what should be done with this action. I've simply specified the directory in the `uses` property, and GitHub is having to figure out what is necessary.
 
 ```Dockerfile
 FROM ubuntu:16.04
@@ -150,9 +152,9 @@ RUN chmod a+x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 ```
 
-Using Docker for this is not strictly necessary, but it provides a certain level of isolation. If github decide to change the version of compilers or tools installed on the virtual machine, that might break my build. By using Docker, I'm specifying that my build should take place in a container in that virtual machine, and I've specified that the tools I want to use are in the ```ubuntu:16.04``` docker image. 
+Using Docker for this is not strictly necessary, but it provides a certain level of isolation. If github decide to change the version of compilers or tools installed on the virtual machine, that might break my build. By using Docker, I'm specifying that my build should take place in a container in that virtual machine, and I've specified that the tools I want to use are in the `ubuntu:16.04` docker image. 
 
-Docker will create a container using the ```ubuntu:16.04``` image, then install some extra tools using ```apt-get``` It will map the ```entrypoint.sh``` file from my action directory to an ```entrypoint.sh``` file in the root of the container, make it executable using ```chmod``` and then start that run that entrypoint shell script.
+Docker will create a container using the `ubuntu:16.04` image, then install some extra tools using `apt-get` It will map the `entrypoint.sh` file from my action directory to an `entrypoint.sh` file in the root of the container, make it executable using `chmod` and then start that run that entrypoint shell script.
 
 ```sh
 #!/bin/sh
@@ -172,16 +174,16 @@ make clean
 make dist
 ```
 
-The shell script will set up a couple of local environment variables, using the ```GITHUB_WORKSPACE``` environment variable provided by the workflow runner. It will update any necessary submodules in the checked out repository. Then it will download and unzip the Rack-SDK.  Note that it uses the global environment variable ```RACK_SDK_VERSION``` that we defined at the top of the workflow yaml.  Finally it will make a distribution of the plugin using make.
+The shell script will set up a couple of local environment variables, using the `GITHUB_WORKSPACE` environment variable provided by the workflow runner. It will update any necessary submodules in the checked out repository. Then it will download and unzip the Rack-SDK.  Note that it uses the global environment variable `RACK_SDK_VERSION` that we defined at the top of the workflow yaml.  Finally it will make a distribution of the plugin using make.
 
 ## 'Upload Zip' action
 
-The ```Upload Zip``` action found in the ```/.github/actions/upload_zip``` directory is not called from the yaml file as an action, because it contains purely a shell script, I have just explicitly run that script using the line in the yaml 
+The `Upload Zip` action found in the `/.github/actions/upload_zip` directory is not called from the yaml file as an action, because it contains purely a shell script, I have just explicitly run that script using the line in the yaml 
 ```yaml
 run: sh ./.github/actions/upload_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
 ```
 
-Note that an ```secrets.GITHUB_TOKEN``` is passed in. This is a token for the GitHub api. It is automatically generated by the workflow runner, and by using it as an authentication token when the shell script POSTS the built zipfile to the release, that it has permissions to do so.
+Note that an `secrets.GITHUB_TOKEN` is passed in. This is a token for the GitHub api. It is automatically generated by the workflow runner, and by using it as an authentication token when the shell script POSTS the built zipfile to the release, that it has permissions to do so.
 
 The shell script is below:
 
