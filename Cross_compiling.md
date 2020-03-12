@@ -2,9 +2,9 @@
 
 ## abstract
 
-Previously I had the luxury of being able to do non-work stuff on my work PC. This meant that I could compile my plugins for Microsoft Windows at work, while compiling them for linux at home. That's not been an option for a while, so my only development environment is Ubuntu 16.04 at home.  
+Previously I had the luxury of being able to do non-work stuff on my work PC. This meant that I could compile my plugins for Microsoft Windows at work, while compiling them for linux at home. That's not been an option for a while, as my only development environment is Ubuntu 16.04 at home.  
 
-Getting an plugin into the vcv library means that it will be automatically built and zipped for all three of the supported platforms, but it usually takes a few days for the changes to be reviewed and built, sometimes users are asking for platform specific builds sooner.   Or you might want to put a beta out there for people to look at, without committing that to the library.  There are usually people on the forums who are willing to compile a plugin for you, but now that GitHub provides GitHub actions for CI/CD; I thought I would try to use their virtual machines to get platform specific builds done on my own terms.
+Getting a plugin into the vcv library means that it will be automatically built and zipped for all three of the supported platforms, but it usually takes a few days for the changes to be reviewed and built, sometimes users are asking for platform specific builds sooner.   Or you might want to put a beta out there for people to look at, without committing that to the library.  There are usually people on the forums who are willing to compile a plugin for you, but now that GitHub provides GitHub actions for CI/CD; I thought I would try to use their virtual machines to get platform specific builds done on my own terms.
 
 In this article I discuss what I have working in my projects, how they do their job, and what options you have if you want to do something similar, but perhaps not identical.
 
@@ -20,11 +20,11 @@ GitHub actions are CI/CD tools. They provide virtual machines and script runners
 
 Typically GitHub workflows live in your own repository in the `/.github/workflows` directory, and they make use of actions which might be in your repository under `/.github/actions` they might be published by third parties and be available in the GitHub marketplace.
 
-I built a workflow that is triggered when I publish a release. It builds a distribution for each of the three supported platforms, and adds that distribution zip as a binary file to the newly published release. It then takes those three zipfiles and repackages them as a single multi-platform zip file.
+I built a workflow that is triggered when I publish a release. It builds a distribution for each of the three supported platforms, and adds each distribution zip as a binary file to the newly published release. It then takes those three zip files and repackages them as a single multi-platform zip file.
 
 There are lots of different triggers available, workflows can be run after every check-in, or after completion of pull requests. But they can also be run when people create, update, or close issues; or all kinds of other events.
 
-You might prefer to create a release and builds automatically after every check-in, or merge, or PR. This article doesn't cover those specifics, but it might give you an idea of where to start.
+You might prefer to create a release and build automatically after every check-in, or merge, or PR. This article doesn't cover those specifics, but it might give you an idea of where to start.
 
 ## workflow
 
@@ -113,7 +113,7 @@ jobs:
       run: sh ./.github/actions/upload_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The `jobs` section of the file lists the jobs that we want to run. Each job runs independently in it's own virtual machine. By default they can run in parallel. There are 4 jobs in this workflow, called``buildLinux`, `buildWindows`, `buildOsx` and `combineDist`. I let the first 3 run in parallel, and then we'll see later that combineDist waits for the first 3 to complete before starting.
+The `jobs` section of the file lists the jobs that we want to run. Each job runs independently in it's own virtual machine. By default they can run in parallel. There are 4 jobs in this workflow, called `buildLinux`, `buildWindows`, `buildOsx` and `combineDist`. I let the first 3 run in parallel, and then we'll see later that `combineDist` waits for the first 3 to complete before starting.
 
 Each job has a job_id in the yaml file e.g. `buildLinux` and it also has a display name given by the `name` property; e.g. `Build Linux`
 
@@ -129,7 +129,7 @@ There are two further steps in this job and these are both non-public actions lo
 
 The `Build Linux` action, found in the directory `/.github/actions/build_linux` is a [Docker](https://www.docker.com/) action and I am using it with the `uses` property as I did for the checkout action. I have not specified a version for it, because I'm not asking GitHub to retrieve it from a public repository. Instead I'm specifying the path to it. The checkout action has already pulled it down into the working directory structure.
 
-Looking a the `/.github/actions/build_linux` directory we can see two files, a dockerfile and a shell script. The presence of the dockerfile is what informs GitHub as to what should be done with this action. I've simply specified the directory in the `uses` property, and GitHub is having to figure out what is necessary.
+Looking a the `/.github/actions/build_linux` directory we can see two files, a Dockerfile and a shell script. The presence of the Dockerfile is what informs GitHub as to what should be done with this action. I've simply specified the directory in the `uses` property, and GitHub is having to figure out what is necessary.
 
 ```Dockerfile
 FROM ubuntu:16.04
@@ -152,9 +152,9 @@ RUN chmod a+x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 ```
 
-Using Docker for this is not strictly necessary, but it provides a certain level of isolation. If github decide to change the version of compilers or tools installed on the virtual machine, that might break my build. By using Docker, I'm specifying that my build should take place in a container in that virtual machine, and I've specified that the tools I want to use are in the `ubuntu:16.04` docker image. 
+Using Docker for this is not strictly necessary, but it provides a certain level of isolation. If github decide to change the version of compilers or tools installed on the virtual machine, that might break my build. By using Docker, I'm specifying that my build should take place in a container in that virtual machine, and I've specified that the tools I want to use are in the `ubuntu:16.04` Docker image. 
 
-Docker will create a container using the `ubuntu:16.04` image, then install some extra tools using `apt-get` It will map the `entrypoint.sh` file from my action directory to an `entrypoint.sh` file in the root of the container, make it executable using `chmod` and then start that run that entrypoint shell script.
+Docker will create a container using the `ubuntu:16.04` image, then install some extra tools using `apt-get` It will map the `entrypoint.sh` file from my action directory to an `entrypoint.sh` file in the root of the container, make it executable using `chmod` and then run that entrypoint shell script.
 
 ```sh
 #!/bin/sh
@@ -176,6 +176,8 @@ make dist
 
 The shell script will set up a couple of local environment variables, using the `GITHUB_WORKSPACE` environment variable provided by the workflow runner. It will update any necessary submodules in the checked out repository. Then it will download and unzip the Rack-SDK.  Note that it uses the global environment variable `RACK_SDK_VERSION` that we defined at the top of the workflow yaml.  Finally it will make a distribution of the plugin using make.
 
+If I actually had any submodules in my project, then I should probably do a `make dep` as part of that script.
+
 ## 'Upload Zip' action
 
 The `Upload Zip` action found in the `/.github/actions/upload_zip` directory is not called from the yaml file as an action, because it contains purely a shell script, I have just explicitly run that script using the line in the yaml 
@@ -183,7 +185,7 @@ The `Upload Zip` action found in the `/.github/actions/upload_zip` directory is 
 run: sh ./.github/actions/upload_zip/script.sh ${{ secrets.GITHUB_TOKEN }}
 ```
 
-Note that an `secrets.GITHUB_TOKEN` is passed in. This is a token for the GitHub api. It is automatically generated by the workflow runner, and by using it as an authentication token when the shell script POSTS the built zipfile to the release, that it has permissions to do so.
+Note that a `secrets.GITHUB_TOKEN` is passed in. This is a token for the GitHub api. It is automatically generated by the workflow runner, and by using it as an authentication token when the shell script POSTS the built zipfile to the release, that it has permissions to do so.
 
 The shell script is below:
 
