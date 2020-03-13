@@ -1,6 +1,6 @@
-[Taylor Series polynomials on Wikipedia](https://github.com/david-c14/media/blob/master/Taylorsine.svg)
+[Taylor Series polynomials on Wikipedia](https://en.wikipedia.org/wiki/Taylor_series)
 
-![7th Order Sine approximation](https://commons.wikimedia.org/wiki/File:Taylorsine.svg)
+![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png)
 
 ![classic](https://github.com/david-c14/media/blob/master/f_approx_classic.png)
 
