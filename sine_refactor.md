@@ -1,3 +1,5 @@
+[Taylor Series polynomials on Wikipedia](https://en.wikipedia.org/wiki/Taylor_series)
+
 ![classic](https://github.com/david-c14/media/blob/master/f_approx_classic.png)
 
 ![](https://github.com/david-c14/media/blob/master/f_approx_classic_partial.png)
