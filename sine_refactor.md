@@ -54,8 +54,6 @@ Which expands to:
 
 Now if we want to multiply the result by 5, we could incorporate that into the function also.
 
-![](https://github.com/david-c14/media/blob/master/sin_approx_scaled.png)
-
 ![](https://github.com/david-c14/media/blob/master/f_approx_scaled.png)
 
 These approximations yield new coefficients. Since we need to apply the coefficients as we calculate the polynomial value, irrespective of the value of those coefficients; incorporating the external values of 2π and 5 into the coefficients has saved us 2 multiplication operations.
