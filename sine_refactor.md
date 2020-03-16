@@ -22,7 +22,7 @@ if we expand it, it looks like this:
 
 ![](https://github.com/david-c14/media/blob/master/sin_approx_poly.png)
 
-and we can see that the coefficients of this expansion, match the coefficients of the original code that I copied:
+and we can see that the coefficients of this expansion, match (approximately*) the coefficients of the original code that I copied:
 
 ```c++
 	__m128 y2 = _mm_set_ps1(-1.9515295891E-4);
@@ -32,14 +32,45 @@ and we can see that the coefficients of this expansion, match the coefficients o
 	y2 = _mm_add_ps(y2, _mm_set_ps1(-1.6666654611E-1));
 ```
 
+The problem with the existing algorithm however, is that it is a general purpose sine calculation. Although it is not explicitly documented, it takes it's input in radians, and of course it returns a value in the range ±1.
+
+But when writing oscillators for VCVrack, most often we are not thinking it terms of radians. We will be doing our calculations in cycles, especially if that same oscillator code is going to also generate square or triangular waves. And in the case of the PO-204, I need an output in the range ±5V.
+
+So to use this general purpose function in my oscillator, I have to multiply my cycle phase by 2π, and then I have to multiply the output of the function by 5.
+
+What if we re-wrote the function to work directly in cycles. Let's write a new function in *y* such that:
+
+![](https://github.com/david-c14/media/blob/master/sin_rad_to_sin_turn.png)
+
 ![classic](https://github.com/david-c14/media/blob/master/f_approx_classic.png)
+
+Combining these two, we get the following:
 
 ![](https://github.com/david-c14/media/blob/master/f_approx_classic_partial.png)
 
+Which expands to:
+
 ![](https://github.com/david-c14/media/blob/master/f_approx_complete.png)
 
-![](https://github.com/david-c14/media/blob/master/f_approx_scaled.png)
+Now if we want to multiply the result by 5, we could incorporate that into the function also.
 
 ![](https://github.com/david-c14/media/blob/master/sin_approx_scaled.png)
 
-![](https://github.com/david-c14/media/blob/master/sin_rad_to_sin_turn.png)
+![](https://github.com/david-c14/media/blob/master/f_approx_scaled.png)
+
+These approximations yield new coefficients. Since we need to apply the coefficients as we calculate the polynomial value, irrespective of the value of those coefficients; incorporating the external values of 2π and 5 into the coefficients has saved us 2 multiplication operations.
+
+The coefficients from the last equation above, are what now appear in my modified code:
+
+```c++
+	__m128 y2 = _mm_set_ps1(-3.83529298765307E2);
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_add_ps(y2, _mm_set_ps1(4.08026246380375E2));
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_add_ps(y2, _mm_set_ps1(-2.06708511201999E2));
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_add_ps(y2, _mm_set_ps1(3.14159265358979E1));
+	y2 = _mm_mul_ps(y2, x);
+```
+
+\* The original algorithm has coefficients which do not exactly match those of the first 4 terms of the Taylor series, because they have been tweaked to compensate for the truncation of the Taylor series at the 4th term. The modified values minimise the error across the range in which the function will operate.  I have not made any attempt to optimise my coefficients in the same way, largely because I lack the know-how. But my function is more than accurate enough for my needs.
