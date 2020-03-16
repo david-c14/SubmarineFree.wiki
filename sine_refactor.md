@@ -71,4 +71,6 @@ The coefficients from the last equation above, are what now appear in my modifie
 	y2 = _mm_mul_ps(y2, x);
 ```
 
+and I no longer need to premultiply my inputs, or to post-multiply the outputs.
+
 \* The original algorithm has coefficients which do not exactly match those of the first 4 terms of the Taylor series, because they have been tweaked to compensate for the truncation of the Taylor series at the 4th term. The modified values minimise the error across the range in which the function will operate.  I have not made any attempt to optimise my coefficients in the same way, largely because I lack the know-how. But my function is more than accurate enough for my needs.
