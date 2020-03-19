@@ -1,0 +1,1 @@
+Page moved to [Here](Refactoring-the-SSE-sine-approximation)
