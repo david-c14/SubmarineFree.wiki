@@ -1,2 +1,2 @@
 - [Cross-compiling using github actions](cross_compiling)
-- [Refactoring the sine approximation for specific use-cases]()
+- [Refactoring the sine approximation for specific use-cases](sine_refactor)
