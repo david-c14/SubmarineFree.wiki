@@ -28,8 +28,30 @@ Let's take a look at that polynomial:
 <br /><br />
 </div>
 
+What if we just work it out to the 7th order term:
 
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large1 - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
+<br /><br />
+</div>
 
+Figure 1 shows what that looks like.
+
+![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
+*figure 1*
+
+The pink line shows the graph of the polynomial truncated to the *x*<sup>7</sup> term. The blue line of course shows the sine curve that we want to approximate. We can see from this curve that even this short polynomial tracks the desired curve pretty well and only starts to diverge noticeably just before we reach &pi;
+
+If we were satisfied with a **very** rough approximation, this might do us. Because the sine curve is cyclical, we can use this approximation for any value of *x* between -&pi; and +&pi;. By adding or subtracting multiples of 2&pi; we could get *x* into this range and have a rough function for any value of *x*. But it would be very rough, and we would have to add many more terms to the polynomial to smooth out the problems at the extremes of the functions range.
+
+Instead, let's take a close look at the sine curve itself.
+
+![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
+*figure 2*
+
+Figure 2 shows a sine curve, and I have highlighted some sections in different colors. As I pointed out earlier, the sine curve is cyclical, so we can use just the part of the curve between 0 and 2&pi; to represent the entirety of the curve. If we take our input value of *x* and reduce it module (2&pi) we can try to calculate sin *x* within that range, and it will suffice. 
+
+Now let's consider the pink section of the curve. It has exactly the same shape below the line, and the first part of the curve has above the line. So if we can calculate sin *x* just as far as &pi;, then we can produce values between &pi; and 2&pi; just by reflecting the first part of the curve in the x-axis (by multiplying the value by -1).
 
 
 ---
@@ -39,13 +61,9 @@ Let's take a look at that polynomial:
 
 
 
-![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
-*figure 1*
 
 
 
-![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
-*figure 2*
 
 cephes library.
 Methods and Programs for Mathematical Functions   section 4.4
