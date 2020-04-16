@@ -18,9 +18,13 @@ Mathematically, this approximation is:
 
 <img src="https://render.githubusercontent.com/render/math?math=\Large sin(x) \approx x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
 
+&nbsp;
+
 if we expand it, it looks like this:
 
-![](https://github.com/david-c14/media/blob/master/sin_approx_poly.png)
+<img src="https://render.githubusercontent.com/render/math?math=\Large sin(x) \approx 1x - \frac{1}{6}x^3 %2B \frac{1}{120}x^5 - \frac{1}{5040}x^7">
+
+&nbsp;
 
 and we can see that the coefficients of this expansion, match (approximately*) the coefficients of the original code that I copied:
 
