@@ -3,8 +3,16 @@
 *This is a work in progress.*
 
 ![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
+*figure 1*
+
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large sin x = \sum_{n=0}^{\infty}\frac{(-1)^n)}{(2n %2B 1)!)}x^{2n %2B 1}">
+<br /><br />
+</div>
+
 
 ![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
+*figure 2*
 
 cephes library.
 Methods and Programs for Mathematical Functions   section 4.4
