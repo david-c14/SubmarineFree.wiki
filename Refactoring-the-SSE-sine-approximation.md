@@ -16,7 +16,7 @@ The original code uses this approach, it calculates a 7th order polynomial. This
 
 Mathematically, this approximation is:
 
-![](https://github.com/david-c14/media/blob/master/sin_approx_classic.png)
+<img src="https://render.githubusercontent.com/render/math?math=\Large sin(x) \approx x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
 
 if we expand it, it looks like this:
 
