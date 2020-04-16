@@ -62,11 +62,17 @@ Combining these two, we get the following:
 
 Which expands to:
 
-![](https://github.com/david-c14/media/blob/master/f_approx_complete.png)
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large f(y) = f(2\pi{x}) \approx 2\pi{x} - \frac{8\pi^3}{6}x^3 %2B \frac{32\pi^5}{120}x^5 - \frac{128\pi^7}{5040}x^7">
+<br /><br />
+</div>
 
 Now if we want to multiply the result by 5, we could incorporate that into the function also.
 
-![](https://github.com/david-c14/media/blob/master/f_approx_scaled.png)
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large 5sin(y) = 5sin(2\pi{x}) \approx 10\pi{x} - \frac{40\pi^3}{6}x^3 %2B \frac{160\pi^5}{120}x^5 - \frac{640\pi^7}{5040}x^7">
+<br /><br />
+</div>
 
 These approximations yield new coefficients. Since we need to apply the coefficients as we calculate the polynomial value, irrespective of the value of those coefficients; incorporating the external values of 2π and 5 into the coefficients has saved us 2 multiplication operations.
 
