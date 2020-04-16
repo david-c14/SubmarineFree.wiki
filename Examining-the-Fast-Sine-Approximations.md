@@ -44,14 +44,14 @@ The pink line shows the graph of the polynomial truncated to the *x*<sup>7</sup>
 
 If we were satisfied with a **very** rough approximation, this might do us. Because the sine curve is cyclical, we can use this approximation for any value of *x* between -&pi; and +&pi;. By adding or subtracting multiples of 2&pi; we could get *x* into this range and have a rough function for any value of *x*. But it would be very rough, and we would have to add many more terms to the polynomial to smooth out the problems at the extremes of the functions range.
 
-Instead, let's take a close look at the sine curve itself.
+Instead, let's take a closer look at the sine curve itself.
 
 ![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
 *figure 2*
 
-Figure 2 shows a sine curve, and I have highlighted some sections in different colors. As I pointed out earlier, the sine curve is cyclical, so we can use just the part of the curve between 0 and 2&pi; to represent the entirety of the curve. If we take our input value of *x* and reduce it module (2&pi) we can try to calculate sin *x* within that range, and it will suffice. 
+Figure 2 shows a sine curve, and I have highlighted some sections in different colors. As I pointed out earlier, the sine curve is cyclical, so we can use just the part of the curve between 0 and 2&pi; to represent the entirety of the curve. If we take our input value of *x* and reduce it modulo (2&pi;) we can try to calculate sin *x* within that range, and it will suffice. 
 
-Now let's consider the pink section of the curve. It has exactly the same shape below the line, and the first part of the curve has above the line. So if we can calculate sin *x* just as far as &pi;, then we can produce values between &pi; and 2&pi; just by reflecting the first part of the curve in the x-axis (by multiplying the value by -1).
+Now let's consider the pink section of the curve. It has exactly the same shape below the line, as the first part of the curve has above the line. So if we can calculate sin *x* just as far as &pi;, then we can produce values between &pi; and 2&pi; just by reflecting the first part of the curve in the x-axis (by multiplying the value by -1).
 
 Now for the dark blue section of the curve, between &half;&pi; and &pi;. It is actually a mirror image of the first part of the curve between 0 and &half;&pi;. So again we could calculate this dark blue section of the curve by calculating the first part and reflecting in the y axis (subtract *x* from &pi;).
 
@@ -66,7 +66,7 @@ So actually the only part of the curve we need is in that red region, between 0 
 
 Now we have the essence of the algorithm. For any given value of *x* we can reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between 0 and &frac14;&pi; and they possibly reflecting it.
 
-So while our 7th order polynomial is pretty good for most of the curve between 0 and &pi;. It turns out to be remarkably accurate between 0 and &frac14;&pi; And this gives us a very fast approximation, accurate to around 1 part in 1 billion.
+So while our 7th order polynomial is pretty good for most of the curve between 0 and &pi;. It turns out to be remarkably accurate between 0 and &frac14;&pi;. And this can give us a very fast approximation, accurate to around 1 part in 1 billion.
 
 
 
