@@ -2,6 +2,29 @@
 
 *This is a work in progress.*
 
+## Abstract
+
+Calculating trigonometric functions can be time-consuming, and where extreme accuracy is not necessary, approximate methods can give satisfactory results in a fraction of the time. This paper examines one example, that of a commonly used approximation to the sine function.
+
+The paper looks at this in three parts:
+
+1. An overview of the mathematical approach used in the approximation
+2. An explanation of a non-parallel single precision floating point implementation
+3. An explanation of the parallelised single precision SSE2 implementation
+
+## 1. Overview of the pure mathematical approach
+
+The approach to approximation used in the example implementations is based on a Taylor polynomial. If you are not familiar with Taylor series and Taylor polynomials, there is good article on [Wikipedia](https://en.wikipedia.org/wiki/Taylor_series). Usefully, this article covers the sine function approximation that we will be considering;
+[Here](https://en.wikipedia.org/wiki/Taylor_series#Approximation_error_and_convergence) and [Here](https://en.wikipedia.org/wiki/Taylor_series#Trigonometric_functions).
+
+
+---
+
+### Everything down here is work in progress
+
+
+
+
 ![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
 *figure 1*
 
