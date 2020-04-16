@@ -46,13 +46,19 @@ So to use this general purpose function in my oscillator, I have to multiply my 
 
 What if we re-wrote the function to work directly in cycles. Let's write a new function in *y* such that:
 
-![](https://github.com/david-c14/media/blob/master/sin_rad_to_sin_turn.png)
-
-![classic](https://github.com/david-c14/media/blob/master/f_approx_classic.png)
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large y = 2\pi{x}">
+<br /><br />
+<img src="https://render.githubusercontent.com/render/math?math=\Large f(y) \approx y - \frac{y^3}{3!} %2B \frac{y^5}{5!} - \frac{y^7}{7!}">
+<br /><br />
+</div>
 
 Combining these two, we get the following:
 
-![](https://github.com/david-c14/media/blob/master/f_approx_classic_partial.png)
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\Large f(y) = f(2\pi{x}) \approx 2\pi{x} - \frac{(2\pi{x})^3}{3!} %2B \frac{(2\pi{x})^5}{5!} - \frac{(2\pi{x})^7}{7!}">
+<br /><br />
+</div>
 
 Which expands to:
 
