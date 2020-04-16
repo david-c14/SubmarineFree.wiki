@@ -24,14 +24,14 @@ However an infinite polynomial would take an infinite amount of computing power 
 Let's take a look at that polynomial:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n)}{(2n %2B 1)!)}x^{2n %2B 1} \: = \: 1 - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
 <br /><br />
 </div>
 
 What if we just work it out to the 7th order term:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\Large1 - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
+<img src="https://render.githubusercontent.com/render/math?math=\Large x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
 <br /><br />
 </div>
 
@@ -52,6 +52,23 @@ Instead, let's take a close look at the sine curve itself.
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. As I pointed out earlier, the sine curve is cyclical, so we can use just the part of the curve between 0 and 2&pi; to represent the entirety of the curve. If we take our input value of *x* and reduce it module (2&pi) we can try to calculate sin *x* within that range, and it will suffice. 
 
 Now let's consider the pink section of the curve. It has exactly the same shape below the line, and the first part of the curve has above the line. So if we can calculate sin *x* just as far as &pi;, then we can produce values between &pi; and 2&pi; just by reflecting the first part of the curve in the x-axis (by multiplying the value by -1).
+
+Now for the dark blue section of the curve, between &half;&pi; and &pi;. It is actually a mirror image of the first part of the curve between 0 and &half;&pi;. So again we could calculate this dark blue section of the curve by calculating the first part and reflecting in the y axis (subtract *x* from &pi;).
+
+Finally if we consider the pale blue section of the curve, and also the green curve. The green curve is part of a cosine curve. You can see that the pale blue section of the curve is a mirror-image of the first part of the green curve. So if we could calculate the first part of the cosine curve, we could reflect that to get the pale blue section.  As it happens, there is an equally good Taylor series for the cosine curve.
+
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{cos} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \: = \: 1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} } \: \cdots">
+<br /><br />
+</div>
+
+So actually the only part of the curve we need is in that red region, between 0 and &frac14;&pi;
+
+Now we have the essence of the algorithm. For any given value of *x* we can reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between 0 and &frac14;&pi; and they possibly reflecting it.
+
+So while our 7th order polynomial is pretty good for most of the curve between 0 and &pi;. It turns out to be remarkably accurate between 0 and &frac14;&pi; And this gives us a very fast approximation, accurate to around 1 part in 1 billion.
+
+
 
 
 ---
