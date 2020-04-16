@@ -17,6 +17,20 @@ The paper looks at this in three parts:
 The approach to approximation used in the example implementations is based on a Taylor polynomial. If you are not familiar with Taylor series and Taylor polynomials, there is good article on [Wikipedia](https://en.wikipedia.org/wiki/Taylor_series). Usefully, this article covers the sine function approximation that we will be considering;
 [Here](https://en.wikipedia.org/wiki/Taylor_series#Approximation_error_and_convergence) and [Here](https://en.wikipedia.org/wiki/Taylor_series#Trigonometric_functions).
 
+Taylor series are not necessarily useful for every function, but they can be very effective for some functions, and they work well for the sine function. The Taylor series perfectly describes a sine wave as a polynomial with an infinite number of terms.
+
+However an infinite polynomial would take an infinite amount of computing power to evaluate.
+
+Let's take a look at that polynomial:
+
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n)}{(2n %2B 1)!)}x^{2n %2B 1} \: = \: 1 - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
+<br /><br />
+</div>
+
+
+
+
 
 ---
 
@@ -28,10 +42,6 @@ The approach to approximation used in the example implementations is based on a 
 ![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
 *figure 1*
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\Large sin x = \sum_{n=0}^{\infty}\frac{(-1)^n)}{(2n %2B 1)!)}x^{2n %2B 1}">
-<br /><br />
-</div>
 
 
 ![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
