@@ -175,12 +175,20 @@ The function itself:
 - `z` is set to the square of x. Because the polynomials have all even ordered terms (*x*<sup>2</sup>, *x*<sup>4</sup>, *x*<sup>6</sup>, *x*<sup>8</sup>) or all odd ordered terms (*x*, *x*<sup>3</sup>, *x*<sup>5</sup>, *x*<sup>7</sup>). It will save time to use `z` in the calculations rather than multiplying by `x` twice.
 - If `j` is in octant 1 or 2 (I don't believe it can be in octant 1 at this point), we will do a cosine calculation, otherwise we will do a sine calculation. These calculations iterate through the array of coefficients.
 - The cosine calculation is 
-+ 1/8!
-+ multiply by *z* (which is *x*<sup>2</sup>) and add 1/6!
-+ multiply by *z* and add 1/4!
-+ multiply by *z*
-+ subtract *z*/2
-+ add 1
+    - 1/8!
+    - multiply by *z* (which is *x*<sup>2</sup>) and add 1/6!
+    - multiply by *z* and add 1/4!
+    - multiply by *z*
+    - subtract *z*/2
+    - add 1
+- The sine calculation is
+    - 1/7!
+    - multiply by *z* and add 1/5!
+    - multiply by *z* and add 1/3!
+    - multiply by *z* and by *x*
+    - add *x*
+- Finally if `sign` is negative, flip the sign of the result.
+
 
 
 
