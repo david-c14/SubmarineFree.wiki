@@ -71,7 +71,7 @@ So while our 7th order polynomial is pretty good for most of the curve between 0
 
 ## 2. Single Precision Floating Point Implementation
 
-Now let's look at an implementation of this algorithm in C. This implementation is by Stephen L. Moshier and under copyright. It is part of the cephes library which is a commercial library of mathematical functions. It is also described in section 4.4 of Stephen's book 'Methods and Programs for Mathematical Functions'
+Now let's look at an implementation of this algorithm in C. This implementation is by Stephen L. Moshier and under copyright. It is part of the cephes library which is a commercial library of mathematical functions. It is also described in section 4.4 of Stephen's book 'Methods and Programs for Mathematical Functions' (ISBN: 978-0135789988)
 
 I have abridged the source code for the purposes of this paper. In particular I have taken out the code which checks for inputs which are too large. Large input values (outside of the range -8192 to +8192) will result in a loss of precision, so the library code issues warnings if that occurs. 
 
