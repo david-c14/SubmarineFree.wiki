@@ -179,13 +179,11 @@ The function itself:
 | step | result |
 |---|---|
 | 1/8! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{8!}"> |
-
-    - 1/8! <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{8!}">
-    - multiply by *z* (which is *x*<sup>2</sup>) and add 1/6!
-    - multiply by *z* and add 1/4!
-    - multiply by *z*
-    - subtract *z*/2
-    - add 1
+| multiply by *z* (which is *x*<sup>2</sup>) and add -1/6! | <img src="https://render.githubusercontent.com/render/math?math=-\frac{1}{6!} %2B \frac{x^2}{8!}"> |
+| multiply by *z* and add 1/4! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{4!} - \frac{x^2}{6!} %2B \frac{x^4}{8!}"> |
+| multiply by *z* | <img src="https://render.githubusercontent.com/render/math?math=\frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
+| subtract *z*/2 | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^2}{2!} %2B \frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
+| add 1 | <img src="https://render.githubusercontent.com/render/math?math=1 - \frac{x^2}{2!} %2B \frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
 - The sine calculation is
     - 1/7!
     - multiply by *z* and add 1/5!
