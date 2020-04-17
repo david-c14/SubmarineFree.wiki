@@ -8,8 +8,8 @@ Calculating trigonometric functions can be time-consuming, and where extreme acc
 
 The paper looks at this in three parts:
 
-1. An overview of the mathematical approach used in the approximation
-2. An explanation of a non-parallel single precision floating point implementation
+1. [An overview of the mathematical approach used in the approximation](#1_overview_of_the_pure_mathematical_approach)
+2. [An explanation of a non-parallel single precision floating point implementation](#2_single_precision_floating_point_implementation)
 3. An explanation of the parallelised single precision SSE2 implementation
 
 ## 1. Overview of the pure mathematical approach
