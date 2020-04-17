@@ -155,5 +155,33 @@ float sinf( float xx )
 		y = -y;
 	return( y);
 }
-
 ```
+
+let's start with the constants:
+
+- `FOPI` is 4/&pi; which will be used to multiply the input value later
+- `DP1`, `DP2`, `DP3` Add up to &pi;/4 and will be used in the modulo reduction
+- `sincof[]` and `coscof[]` are the coefficients to the polynomials. For the sine approximation, these values are approximately -1/6, +1/120 and -1/5040  or -1/3!, +1/5! and -1/7! discussed in [part 1](#1-overview-of-the-pure-mathematical-approach). Because the Taylor series has been truncated, these coefficients have been tweaked to find a best fit which minimizes errors across the desired range of the function.
+
+The function itself:
+
+- `sign` will hold the sign of the input value.
+- `x` is set to the absolute (positive) value of the input.
+- `j` and `y` are set to `x` divided by &pi;/4 (by multiplying by 4/&pi;). Since `j` is an integer, this will be the number of *octants* in the input value. E.g. if our input value is 3&pi;, which is one-and-a-half cycles, `j` will be 12;
+- `/* map zeros to origin */` If `j` is odd, round it and `y` up to the next even number.
+- `j &= 7; /* octant modulo 360 degrees */` Reduce `j` to the range 0-7 giving us the octant that we are in. (note that `j` is even at this point because of the 'zero mapping' earlier).
+- `/* reflect in x axis */` If `j` is in octant 4 or 6 then we move it to octant 0 or 2, and we flip the `sign`. This means that for the second half of the curve, we will calculate it as the first half, but when we reapply the `sign` later, the result will be upside down.
+- `/* Extended precision modular arithmetic */` This reduces our positive input value by `y` which is the whole number of octants. The complicated used of `DP1`, `DP2` and `DP3` ensures that there are minimal losses of floating point precision even up to input values in the thousands. First a large proportion of the necessary value is removed from `x`, without risking the fine detail being lost in precision. Then a proportion of the necessary remaining value is removed; and finally the last detailed part is removed. Note that because `y` was adjusted earlier for the odd octants, the final value of `x` in this calculation might be negative. It will fall in the range -&pi;/4 to +&pi;/4.
+- `z` is set to the square of x. Because the polynomials have all even ordered terms (*x*<sup>2</sup>, *x*<sup>4</sup>, *x*<sup>6</sup>, *x*<sup>8</sup>) or all odd ordered terms (*x*, *x*<sup>3</sup>, *x*<sup>5</sup>, *x*<sup>7</sup>). It will save time to use `z` in the calculations rather than multiplying by `x` twice.
+- If `j` is in octant 1 or 2 (I don't believe it can be in octant 1 at this point), we will do a cosine calculation, otherwise we will do a sine calculation. These calculations iterate through the array of coefficients.
+- The cosine calculation is 
++ 1/8!
++ multiply by *z* (which is *x*<sup>2</sup>) and add 1/6!
++ multiply by *z* and add 1/4!
++ multiply by *z*
++ subtract *z*/2
++ add 1
+
+
+
+
