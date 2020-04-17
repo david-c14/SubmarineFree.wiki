@@ -181,15 +181,20 @@ The function itself:
 | 1/8! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{8!}"> |
 | multiply by *z* (which is *x*<sup>2</sup>) and add -1/6! | <img src="https://render.githubusercontent.com/render/math?math=-\frac{1}{6!} %2B \frac{x^2}{8!}"> |
 | multiply by *z* and add 1/4! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{4!} - \frac{x^2}{6!} %2B \frac{x^4}{8!}"> |
-| multiply by *z* | <img src="https://render.githubusercontent.com/render/math?math=\frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
-| subtract *z*/2 | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^2}{2!} %2B \frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
-| add 1 | <img src="https://render.githubusercontent.com/render/math?math=1 - \frac{x^2}{2!} %2B \frac{x^2}{4!} - \frac{x^4}{6!} %2B \frac{x^6}{8!}"> |
+| multiply by ***z***<sup>2<sup> | <img src="https://render.githubusercontent.com/render/math?math=\frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
+| subtract *z*/2 | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^2}{2!} %2B \frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
+| add 1 | <img src="https://render.githubusercontent.com/render/math?math=1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
+
 - The sine calculation is
-    - 1/7!
-    - multiply by *z* and add 1/5!
-    - multiply by *z* and add 1/3!
-    - multiply by *z* and by *x*
-    - add *x*
+
+|step|result|
+|---|---|
+| -1/7! | <img src="https://render.githubusercontent.com/render/math?math=- \frac{1}{7!}"> |
+| multiply by *z* and add 1/5! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{5!} - \frac{x^2}{7!}"> |
+| multiply by *z* and add -1/3! | <img src="https://render.githubusercontent.com/render/math?math=- \frac{1}{3!} %2B \frac{x^2}{5!} - \frac{x^4}{7!}"> |
+| multiply by *z* and by *x* | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}"> |
+| add *x* | <img src="https://render.githubusercontent.com/render/math?math=x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}"> |
+
 - Finally if `sign` is negative, flip the sign of the result.
 
 
