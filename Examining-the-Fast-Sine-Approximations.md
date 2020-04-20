@@ -216,7 +216,7 @@ The function itself:
 
 ## 3. Single precision SSE implementation
 
-Finally we can look at an SSE implentation by Julien Pommier. This is based directly on the cephes library code above. The code sample below comes from VCVRack and contains some minor edits by @AndrewBelt to remove the optional SSE1 (non-SSE2) sections and to remove the typedefs in the original.
+Finally we can look at an SSE implentation by Julien Pommier. This is based directly on the cephes library code above. The code sample below comes from VCVRack and contains some minor edits by Andrew Belt to remove the optional SSE1 (non-SSE2) sections and to remove the typedefs in the original.
 
 ```C++
 /* Copyright (C) 2007  Julien Pommier
