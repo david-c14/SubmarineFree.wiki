@@ -46,7 +46,7 @@ If we were satisfied with a **very** rough approximation, this might do us. Beca
 
 Instead, let's take a closer look at the sine curve itself.
 
-![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
+![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg?v2)
 *figure 2*
 
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
