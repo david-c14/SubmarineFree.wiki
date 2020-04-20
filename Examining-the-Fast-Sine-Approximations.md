@@ -214,6 +214,113 @@ The function itself:
 
 - Finally if `sign` is negative, flip the sign of the result.
 
+## 3. Single precision SSE implementation
 
+Finally we can look at an SSE implentation by Julien Pommier. This is based directly on the cephes library code above. The code sample below comes from VCVRack and contains some minor edits by @AndrewBelt to remove the optional SSE1 (non-SSE2) sections and to remove the typedefs in the original.
 
+```C++
+/* Copyright (C) 2007  Julien Pommier
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+  (this is the zlib license)
+*/
 
+#pragma once
+#include <pmmintrin.h>
+
+inline __m128 sse_mathfun_sin_ps(__m128 x) { // any x
+	__m128 xmm1, xmm2 = _mm_setzero_ps(), xmm3, sign_bit, y;
+
+	__m128i emm0, emm2;
+	sign_bit = x;
+	/* take the absolute value */
+	const __m128 inv_sign_mask = _mm_castsi128_ps(_mm_set1_epi32(~0x80000000));
+	x = _mm_and_ps(x, inv_sign_mask);
+	/* extract the sign bit (upper one) */
+	const __m128 sign_mask = _mm_castsi128_ps(_mm_set1_epi32(0x80000000));
+	sign_bit = _mm_and_ps(sign_bit, sign_mask);
+
+	/* scale by 4/Pi */
+	const __m128 cephes_FOPI = _mm_set_ps1(1.27323954473516); // 4 / M_PI
+	y = _mm_mul_ps(x, cephes_FOPI);
+
+	/* store the integer part of y in mm0 */
+	emm2 = _mm_cvttps_epi32(y);
+	/* j=(j+1) & (~1) (see the cephes sources) */
+	emm2 = _mm_add_epi32(emm2, _mm_set1_epi32(1));
+	emm2 = _mm_and_si128(emm2, _mm_set1_epi32(~1));
+	y = _mm_cvtepi32_ps(emm2);
+
+	/* get the swap sign flag */
+	emm0 = _mm_and_si128(emm2, _mm_set1_epi32(4));
+	emm0 = _mm_slli_epi32(emm0, 29);
+	/* get the polynom selection mask
+	   there is one polynom for 0 <= x <= Pi/4
+	   and another one for Pi/4<x<=Pi/2
+	   Both branches will be computed.
+	*/
+	emm2 = _mm_and_si128(emm2, _mm_set1_epi32(2));
+	emm2 = _mm_cmpeq_epi32(emm2, _mm_setzero_si128());
+
+	__m128 swap_sign_bit = _mm_castsi128_ps(emm0);
+	__m128 poly_mask = _mm_castsi128_ps(emm2);
+	sign_bit = _mm_xor_ps(sign_bit, swap_sign_bit);
+
+	/* The magic pass: "Extended precision modular arithmetic"
+	   x = ((x - y * DP1) - y * DP2) - y * DP3; */
+	xmm1 = _mm_set_ps1(-0.78515625);
+	xmm2 = _mm_set_ps1(-2.4187564849853515625e-4);
+	xmm3 = _mm_set_ps1(-3.77489497744594108e-8);
+	xmm1 = _mm_mul_ps(y, xmm1);
+	xmm2 = _mm_mul_ps(y, xmm2);
+	xmm3 = _mm_mul_ps(y, xmm3);
+	x = _mm_add_ps(x, xmm1);
+	x = _mm_add_ps(x, xmm2);
+	x = _mm_add_ps(x, xmm3);
+
+	/* Evaluate the first polynom  (0 <= x <= Pi/4) */
+	y = _mm_set_ps1(2.443315711809948E-005);
+	__m128 z = _mm_mul_ps(x, x);
+
+	y = _mm_mul_ps(y, z);
+	y = _mm_add_ps(y, _mm_set_ps1(-1.388731625493765E-003));
+	y = _mm_mul_ps(y, z);
+	y = _mm_add_ps(y, _mm_set_ps1(4.166664568298827E-002));
+	y = _mm_mul_ps(y, z);
+	y = _mm_mul_ps(y, z);
+	__m128 tmp = _mm_mul_ps(z, _mm_set_ps1(0.5));
+	y = _mm_sub_ps(y, tmp);
+	y = _mm_add_ps(y, _mm_set_ps1(1.0));
+
+	/* Evaluate the second polynom  (Pi/4 <= x <= 0) */
+
+	__m128 y2 = _mm_set_ps1(-1.9515295891E-4);
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_add_ps(y2, _mm_set_ps1(8.3321608736E-3));
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_add_ps(y2, _mm_set_ps1(-1.6666654611E-1));
+	y2 = _mm_mul_ps(y2, z);
+	y2 = _mm_mul_ps(y2, x);
+	y2 = _mm_add_ps(y2, x);
+
+	/* select the correct result from the two polynoms */
+	xmm3 = poly_mask;
+	y2 = _mm_and_ps(xmm3, y2); //, xmm3);
+	y = _mm_andnot_ps(xmm3, y);
+	y = _mm_add_ps(y, y2);
+	/* update the sign */
+	y = _mm_xor_ps(y, sign_bit);
+	return y;
+}
+```
