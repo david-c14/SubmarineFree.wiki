@@ -328,22 +328,22 @@ inline __m128 sse_mathfun_sin_ps(__m128 x) { // any x
 Let's break it down in the same steps as the non-parallel implementation in [part 2](#2-single-precision-floating-point-implementation).
 
 - `sign_bit` is set to the input `x`. It will store the sign of the output.
-- `x` is not made absolute by ANDing it with a bitmask that we unset the sign-bit of `x`.
+- `x` is now made absolute by ANDing it with a bitmask that unsets the sign-bit of `x`.
 - `sign_bit` which currently contains the original value of `x` is now ANDed with a bitmask to leave JUST the sign-bit.
 - at this point we have separated the original input into its magnitude (now in `x`) and its sign (now in `sign_bit`).
-- `y` is set to `x` divided by &pi;/4 (by multiplying by 4/&pi;).
+- `y` is set to `x` divided by &pi;/4 (by multiplying by 4/&pi;). This is now the number of octants in `x`.
 - `/* store the integer part of y` `emm2` stores the integer part of `y`; achieved by casting it to 32-bit integers.
 - `/* j=(j+1) & (~1) */` Now emm2 is adjusted as in the 'map zeros to origin' code in part 2. In the part 2 code, this is done using a branch IF the least significant bit was set, we incremented j. Here in this SSE code we increment first and then unset the least significant bit. This has the effect that if the least significant bit was not set, the increment sets it (and makes no other changes) then the unsetting reverts it; otherwise the increment leaves the least significant bit unset, and subsequently unsetting it leaves the value incremented.
 - `y` is now retrieved by casting the possibly incremented emm2 back to 32-bit floats.
 - `/*  get the swap sign flag */` `emm0` is set to a bitmask (all 1s) if bit 2 of `emm2` is set. This is equivalent to the branch in the part 2 code `if( j > 3)`
-- `/* get the polynom selection mask */` `emm2` is now set to a bitmask (all 1s) if bit1 is set. This is equivalent to the branch in the part 2 code `if( (j==1) || (j==2) )`, because as discussed above, j could not actually be 1 at that point.
+- `/* get the polynom selection mask */` `emm2` is now set to a bitmask (all 1s) if bit1 is set. This is equivalent to the branch in the part 2 code `if( (j==1) || (j==2) )`, because as discussed above, j could not actually be 1 at that point. Because we are not branching, we can generate this selection mask here earlier than in the part 2 code, and then we will use it later.
 - `swap_sign_bit` is stored by casting `emm0` to 32-bit floats.
 - `poly_mask` is stored by casting `emm2` to 32-bit floats.
 - `sign_bit` is combined with `swap_sign_bit` by XORing. `sign_bit` now contains a sign-bit only which is set if the input was positive, but in the second half of the cycle; or negative but in the first half of the cycle.
 - `/* The magic pass: "Extended precision modular arithmetic" */` `x` our original input magnitude is now reduced by the number of octants stored in `y`. Because `y` might have been adjusted by the `j=(j+1) & (~1)` step earlier, `x` will now fall into the range -&pi;/4 to +&pi;/4;. The extended precision modular arithmetic works in the same way here as in the part 2 code, gradually reducing x in 3 steps.
-- `/* Evaluate the first polynom */ This is the evaluation of the cosine curve approximation. It works in the same way as in part 2. `z` is set to *x*<sup>2</sup>. The result is stored in `y`.
+- `/* Evaluate the first polynom */` This is the evaluation of the cosine curve approximation. It works in the same way as in part 2. `z` is set to *x*<sup>2</sup>. The result is stored in `y`.
 - `/* Evaluate the second polynom */` This is the evaluation of the sine curve approximation. The result is stored in `y2`.
-- `/* select the correct result from the to polynoms */ Because we can't branch in SSE code, both the sine and the cosine polynomials are calculated for each of the 4 values of `x` in the SSE registers. At this point the `poly_mask` calculated earlier is ANDed with `y2`; and its inverse is ANDed with `y`. When `y` and `y2` and added together, the result in `y` is either the sine polynomial or the cosine polynomial for each of the 4 floats, according to the `poly_mask`.
+- `/* select the correct result from the to polynoms */` Because we can't branch in SSE code, both the sine and the cosine polynomials are calculated for each of the 4 values of `x` in the SSE registers. At this point the `poly_mask` calculated earlier is ANDed with `y2`; and its inverse is ANDed with `y`. When `y` and `y2` and added together, the result in `y` is either the sine polynomial or the cosine polynomial for each of the 4 floats, according to the `poly_mask`.
 - `/* update the sign */` Finally the `sign_bit` is XORed with the output to correctly adjust it.
 
 It's interesting to note that because SSE forces to forego the branching and calculate both the sine and cosine values, a function which can output BOTH sine and cosine for 4 floating point values simultaneously has very little extra cost.
