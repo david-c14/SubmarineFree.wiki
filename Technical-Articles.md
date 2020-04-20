@@ -1,2 +1,3 @@
 - [Cross-compiling using github actions](Cross-compiling-using-github-actions)
 - [Refactoring the sine approximation for specific use-cases](Refactoring-the-SSE-sine-approximation)
+- [Examining the fast sine approximations](Examining-The-Fast-Sine-Approximations)
