@@ -214,24 +214,6 @@ The function itself:
 
 - Finally if `sign` is negative, flip the sign of the result.
 
-Here is a table of the paths taken by input values that fall into different octants of the curve
-
-| input octant | range   | initial | initial | initial | map zeros | | `j%=7` | `if(j>3)` | | modulo | sin/cos |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-|              |         | **sign** | **j** | **y** | **j** | **y** | **j** | **j** | **sign** | **range** | |
-| -2 | -&pi;/2 - -&pi;/4 | -1 | 1 | 1 | 2  | 2  | 2 | 2 | -1 | -&pi;/4 - 0 | cos |
-| -1 | -&pi;/4 - 0       | -1 | 0 | 0 | 0  | 0  | 0 | 0 | -1 | 0 - &pi;/4  | sin |
-| 0 | 0        - &pi;/4  | +1 | 0 | 0 | 0  | 0  | 0 | 0 | +1 | 0 - &pi;/4  | sin |
-| 1 | &pi;/4   - &pi;/2  | +1 | 1 | 1 | 2  | 2  | 2 | 2 | +1 | -&pi;/4 - 0 | cos |
-| 2 | &pi;/2   - 3&pi;/4 | +1 | 2 | 2 | 2  | 2  | 2 | 2 | +1 | 0 - &pi;/4  | cos |
-| 3 | 3&pi;/4  - &pi;    | +1 | 3 | 3 | 4  | 4  | 4 | 0 | -1 | -&pi;/4 - 0 | sin |
-| 4 | &pi;     - 5&pi;/4 | +1 | 4 | 4 | 4  | 4  | 4 | 0 | -1 | 0 - &pi;/4  | sin |
-| 5 | 5&pi;/4  - 3&pi;/2 | +1 | 5 | 5 | 6  | 6  | 6 | 2 | -1 | -&pi;/4 - 0 | cos |
-| 6 | 3&pi;/2  - 7&pi;/4 | +1 | 6 | 6 | 6  | 6  | 6 | 2 | -1 | 0 - &pi;/4  | cos |
-| 7 | 7&pi;/4  - 2&pi;   | +1 | 7 | 7 | 8  | 8  | 0 | 0 | +1 | -&pi;/4 - 0 | sin |
-| 8 | 2&pi;    - 9&pi;/4 | +1 | 8 | 8 | 8  | 8  | 0 | 0 | +1 | 0 - &pi;/4  | sin |
-| 9 | 9&pi;/4  - 5&pi;/2 | +1 | 9 | 9 | 10 | 10 | 2 | 2 | +1 | -&pi;/4 - 0 | cos |
-
 
 
 
