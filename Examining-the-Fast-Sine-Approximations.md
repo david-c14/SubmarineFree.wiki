@@ -49,25 +49,42 @@ Instead, let's take a closer look at the sine curve itself.
 ![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg)
 *figure 2*
 
-Figure 2 shows a sine curve, and I have highlighted some sections in different colors. As I pointed out earlier, the sine curve is cyclical, so we can use just the part of the curve between 0 and 2&pi; to represent the entirety of the curve. If we take our input value of *x* and reduce it modulo (2&pi;) we can try to calculate sin *x* within that range, and it will suffice. 
+Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
 
-Now let's consider the pink section of the curve. It has exactly the same shape below the line, as the first part of the curve has above the line. So if we can calculate sin *x* just as far as &pi;, then we can produce values between &pi; and 2&pi; just by reflecting the first part of the curve in the x-axis (by multiplying the value by -1).
+Can we restrict our calculations to just that part of the curve between -&pi;/4 and &pi;/4; the red part of the curve? If we stick this close to the origin, the accuracy of our truncated polynomial in remarkable. Let's try to do that.
 
-Now for the dark blue section of the curve, between &half;&pi; and &pi;. It is actually a mirror image of the first part of the curve between 0 and &half;&pi;. So again we could calculate this dark blue section of the curve by calculating the first part and reflecting in the y axis (subtract *x* from &pi;).
+Notice that the entirety of the curve to the right of the origin, is equivalent to the curve to the left of the origin, but upside down. This is perhaps easier to see if you start with the red section of the curve, and then work outwards. In fact this equality holds true:
 
-Finally if we consider the pale blue section of the curve, and also the green curve. The green curve is part of a cosine curve. You can see that the pale blue section of the curve is a mirror-image of the first part of the green curve. So if we could calculate the first part of the cosine curve, we could reflect that to get the pale blue section.  As it happens, there is an equally good Taylor series for the cosine curve.
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = - \mathrm{sin} (-x)}">
+<br /><br />
+</div>
+
+So anything to the left of the origin can be handled as though it were to the right. If *x* is negative, then we can flip the sign of *x* to positive, and then flip the sign of the final result to compensate.
+
+And because the sine curve is cyclical, anything to the right of 2&pi; can be handled if we reduce x by modulo 2&pi;
+
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = \mathrm{sin} (x - \frac{2n}{\pi})}">
+<br /><br />
+</div>
+
+So we need to be able to calculate all parts of the curve between 0 and 2&pi;, ideally just using the polynomial between -&pi;/4 and &pi;/4.
+
+If we divide the curve into octants of &pi;/4 length and number them from 0 - 7 we can see how this breaks down step by step.
+
+The red curve, which is the sine approximation between -&pi;/4 and &pi;/4 is octant 0 (between 0 and &pi;/4) and also octant 7 (between -&pi;/4 and 0) shifted to the left by 2&pi;.
+
+The blue curve is octants 1 and 2. Notice that it has the same shape as the green curve. This green curve is the cosine of *x* because of course the cosine of *x* is just the sine of *x* phase shifted by &pi;/2. And it just so happens that there is an equally good Taylor series for cosine curves.
 
 <div align="center">
 <img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{cos} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \: = \: 1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} } \: \cdots">
 <br /><br />
 </div>
 
-So actually the only part of the curve we need is in that red region, between 0 and &frac14;&pi;
+Now let's consider the pink section of the curve. It has exactly the same shape below the line, as the first part of the curve has above the line. So if can take octants 3 to 6 to be equivalent to the red and blue octants that we have already derived, but reflected in the *x*-axis; then we can calculate these by multiplying the result by -1.
 
-Now we have the essence of the algorithm. For any given value of *x* we can reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between 0 and &frac14;&pi; and they possibly reflecting it.
-
-So while our 7th order polynomial is pretty good for most of the curve between 0 and &pi;. It turns out to be remarkably accurate between 0 and &frac14;&pi;. And this can give us a very fast approximation, accurate to around 1 part in 1 billion.
-
+Now we have the essence of the algorithm. For any given value of *x* we can deal with negative values of *x* by flipping the sign before and after the calculation, reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between 0 and &frac14;&pi; and then possibly reflecting it.
 
 ## 2. Single Precision Floating Point Implementation
 
