@@ -1,7 +1,5 @@
 # Examining Fast Sine Approximations
 
-*This is a work in progress.*
-
 ## Abstract
 
 Calculating trigonometric functions can be time-consuming, and where extreme accuracy is not necessary, approximate methods can give satisfactory results in a fraction of the time. This paper examines one example, that of a commonly used approximation to the sine function.
