@@ -4,4 +4,4 @@
 
 ## [Proposal for intra-module communication protocol](Torpedo)
 
-## [Technical Articles](Technical_Articles)
+## [Technical Articles](Technical-Articles)
