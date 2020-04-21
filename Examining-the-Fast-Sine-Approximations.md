@@ -216,6 +216,8 @@ The function itself:
 
 Finally we can look at an SSE implentation by Julien Pommier. This is based directly on the cephes library code above. The code sample below comes from VCVRack and contains some minor edits by Andrew Belt to remove the optional SSE1 (non-SSE2) sections and to remove the typedefs in the original.
 
+This code is written using the [Intel Intrinsics library](https://software.intel.com/sites/landingpage/IntrinsicsGuide/). A library of functions and macros which closely mirror the actual functionality provided by the SSE instruction sets, and which the compiler will generally use as a 'basis' for generating the SSE instructions.
+
 ```C++
 /* Copyright (C) 2007  Julien Pommier
   This software is provided 'as-is', without any express or implied
