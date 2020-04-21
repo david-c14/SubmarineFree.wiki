@@ -346,7 +346,7 @@ Let's break it down in the same steps as the non-parallel implementation in [par
 - `/* select the correct result from the to polynoms */` Because we can't branch in SSE code, both the sine and the cosine polynomials are calculated for each of the 4 values of `x` in the SSE registers. At this point the `poly_mask` calculated earlier is ANDed with `y2`; and its inverse is ANDed with `y`. When `y` and `y2` and added together, the result in `y` is either the sine polynomial or the cosine polynomial for each of the 4 floats, according to the `poly_mask`.
 - `/* update the sign */` Finally the `sign_bit` is XORed with the output to correctly adjust it.
 
-It's interesting to note that because SSE forces to forego the branching and calculate both the sine and cosine values, a function which can output BOTH sine and cosine for 4 floating point values simultaneously has very little extra cost.
+It's interesting to note that because SSE forces us to forego the branching and calculate both the sine and cosine values, a function which can output BOTH sine and cosine for 4 floating point values simultaneously has very little extra cost.
 
 ## Conclusion
 
