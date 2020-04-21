@@ -63,7 +63,7 @@ So anything to the left of the origin can be handled as though it were to the ri
 And because the sine curve is cyclical, anything to the right of 2&pi; can be handled if we reduce x by modulo 2&pi;
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = \mathrm{sin} (x - \frac{2n}{\pi})}">
+<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = \mathrm{sin} (x - 2n\pi)}">
 <br /><br />
 </div>
 
