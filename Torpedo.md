@@ -14,7 +14,7 @@ The network is point to point, uni-directional with inherent multicast capabilit
 
 Layer 4 - Transport
 Each 16-bit packet comprises 8-bits of control signals and 8-bits of data from the layers above. Giving a message baud rate of 352.8Kbps
-[Detail](Layer4Detail)
+[Detail](Layer-4-Transport)
 
 Layer 5 - Session
 Messages are sent as packets comprising a 16 packet header, a variable length payload, and a 4 byte terminator. Out of band abort messages are available.
