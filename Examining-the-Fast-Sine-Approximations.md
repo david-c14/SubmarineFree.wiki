@@ -44,7 +44,7 @@ If we were satisfied with a **very** rough approximation, this might do us. Beca
 
 Instead, let's take a closer look at the sine curve itself.
 
-![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg?v2)
+![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg?v3)
 *figure 2*
 
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
@@ -326,6 +326,8 @@ inline __m128 sse_mathfun_sin_ps(__m128 x) { // any x
 ```
 
 Let's break it down in the same steps as the non-parallel implementation in [part 2](#2-single-precision-floating-point-implementation).
+
+In this code `__m128` and `__m128i` are types representing 128-bit SSE registers and they are being used to hold 4 &times; 32-bit floating point numbers and 4 &times; 32-bit integers respectively.
 
 - `sign_bit` is set to the input `x`. It will store the sign of the output.
 - `x` is now made absolute by ANDing it with a bitmask that unsets the sign-bit of `x`.
