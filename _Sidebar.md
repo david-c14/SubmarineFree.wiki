@@ -10,3 +10,5 @@
 ---
 
 **[Manual](https://github.com/david-c14/SubmarineFree/blob/master/manual/index.md)** 
+
+**[Releases](https://github.com/david-c14/SubmarineFree/releases)**
