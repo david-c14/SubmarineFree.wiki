@@ -22,14 +22,14 @@ However an infinite polynomial would take an infinite amount of computing power 
 Let's take a look at that polynomial:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
 <br /><br />
 </div>
 
 What if we just work it out to the 7th order term:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\Large x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
+<img src="https://render.githubusercontent.com/render/math?math=\displaystyle x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
 <br /><br />
 </div>
 
@@ -54,7 +54,7 @@ Can we restrict our calculations to just that part of the curve between -&pi;/4 
 Notice that the entirety of the curve to the right of the origin, is equivalent to the curve to the left of the origin, but upside down. This is perhaps easier to see if you start with the red section of the curve, and then work outwards. In fact this equality holds true:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = - \mathrm{sin} (-x)}">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x = - \mathrm{sin} (-x)}">
 <br /><br />
 </div>
 
@@ -63,7 +63,7 @@ So anything to the left of the origin can be handled as though it were to the ri
 And because the sine curve is cyclical, anything to the right of 2&pi; can be handled if we reduce x by modulo 2&pi;
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{sin} x = \mathrm{sin} (x - 2n\pi)}">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x = \mathrm{sin} (x - 2n\pi)}">
 <br /><br />
 </div>
 
@@ -76,7 +76,7 @@ The red curve, which is the sine approximation between -&pi;/4 and &pi;/4 is oct
 The blue curve is octants 1 and 2. Notice that it has the same shape as the green curve. This green curve is the cosine of *x* because of course the cosine of *x* is just the sine of *x* phase shifted by &pi;/2. And it just so happens that there is an equally good Taylor series for cosine curves.
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\Large \mathrm{cos} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \: = \: 1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} } \: \cdots">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{cos} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \: = \: 1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} } \: \cdots">
 <br /><br />
 </div>
 
