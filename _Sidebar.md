@@ -8,4 +8,4 @@
 
 [Examining the sine approximation](https://github.com/david-c14/SubmarineFree/wiki/Examining-The-Fast-Sine-Approximations)
 
-[Refactoring the sine approximation](https://github.com/david-c14/SubmarineFree/wiki/Refactoring-the-SSE-sine-approximation)
+[Refactoring the approximation](https://github.com/david-c14/SubmarineFree/wiki/Refactoring-the-SSE-sine-approximation)
