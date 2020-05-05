@@ -2,6 +2,8 @@ In the SN-101 Smooth Noise module I wanted a certain amount of randomness. But I
 
 This code uses [intel intrinsics](https://software.intel.com/sites/landingpage/IntrinsicsGuide/) a library of functions and macros which are close to the SSE instruction set, and which the compiler will generally use as the basis for it's output.
 
+It implements an LFSR in [Galois Form](https://en.wikipedia.org/wiki/Linear-feedback_shift_register#Galois_LFSRs) using taps 16, 15, 13 and 4.
+
 ```
 __m128i lfsr;
 
