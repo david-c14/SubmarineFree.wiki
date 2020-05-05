@@ -3,24 +3,24 @@ In the SN-101 Smooth Noise module I wanted a certain amount of randomness. But I
 This code uses [intel intrinsics](https://software.intel.com/sites/landingpage/IntrinsicsGuide/) a library of functions and macros which are close to the SSE instruction set, and which the compiler will generally use as the basis for it's output.
 
 ```
-	__m128i lfsr;
+__m128i lfsr;
 
-	inline void initLFSR(__m128i &lfsr) {
-		alignas(16) uint16_t seeds[8];
-		std::uniform_int_distribution<int> distribution(1, 0xffffu);
-		for (unsigned int i = 0; i < 8; i++) {
-			seeds[i] = distribution(generator);
-		}
-		lfsr = _mm_load_si128((__m128i *)(seeds));
+inline void initLFSR(__m128i &lfsr) {
+	alignas(16) uint16_t seeds[8];
+	std::uniform_int_distribution<int> distribution(1, 0xffffu);
+	for (unsigned int i = 0; i < 8; i++) {
+		seeds[i] = distribution(generator);
 	}
+	lfsr = _mm_load_si128((__m128i *)(seeds));
+}
 
-	inline void advanceLFSR(__m128i &lfsr) {
-		__m128i mask = _mm_set1_epi16(0x0u);
-		mask = _mm_cmpgt_epi16(mask, lfsr);
-		mask = _mm_and_si128(mask, _mm_set1_epi16(0x100Bu));
-		lfsr = _mm_slli_epi16(lfsr, 1);
-		lfsr = _mm_xor_si128(lfsr, mask);
-	}
+inline void advanceLFSR(__m128i &lfsr) {
+	__m128i mask = _mm_set1_epi16(0x0u);
+	mask = _mm_cmpgt_epi16(mask, lfsr);
+	mask = _mm_and_si128(mask, _mm_set1_epi16(0x100Bu));
+	lfsr = _mm_slli_epi16(lfsr, 1);
+	lfsr = _mm_xor_si128(lfsr, mask);
+}
 ```
 
 We use a single 128-bit integer register here called `lfsr` and we will be using that 128-bit register as 8&times;16-bit values.
