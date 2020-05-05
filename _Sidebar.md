@@ -1,11 +1,12 @@
 # Quick Links
 
-**[Torpedo Modem Protocol](https://github.com/david-c14/SubmarineFree/wiki/Torpedo)**
+**[Torpedo Modem Protocol](Torpedo)**
 
-**[Technical Articles](https://github.com/david-c14/SubmarineFree/wiki/Technical-Articles)**  
-[Cross-compiling using actions](https://github.com/david-c14/SubmarineFree/wiki/Cross-compiling-using-github-actions)  
-[Examining the sine approximation](https://github.com/david-c14/SubmarineFree/wiki/Examining-The-Fast-Sine-Approximations)  
-[Refactoring the approximation](https://github.com/david-c14/SubmarineFree/wiki/Refactoring-the-SSE-sine-approximation) 
+**[Technical Articles](Technical-Articles)**  
+[Cross-compiling using actions](Cross-compiling-using-github-actions)  
+[Examining the sine approximation](Examining-The-Fast-Sine-Approximations)  
+[Refactoring the approximation](Refactoring-the-SSE-sine-approximation)  
+[Parallel random number generation](Parallel-random-number-generator)
 
 ---
 
