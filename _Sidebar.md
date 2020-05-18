@@ -6,7 +6,8 @@
 [Cross-compiling using actions](Cross-compiling-using-github-actions)  
 [Examining the sine approximation](Examining-The-Fast-Sine-Approximations)  
 [Refactoring the approximation](Refactoring-the-SSE-sine-approximation)  
-[SSE random number generation](Parallel-random-number-generator)
+[SSE random number generation](Parallel-random-number-generator)  
+[Smooth Noise SN-101](Smooth-noise)
 
 ---
 
