@@ -97,3 +97,13 @@ Because the evolution value is constrained, the algorithm tracks only 1 row of g
 ![Skew rectangular grid to simplex grid](https://github.com/david-c14/media/blob/master/noise_grid_row.svg)
 
 A single row of the rectangular grid, can be skewed into a row of 2D simplices (equilateral triangles). By doing this, any point in the rectangular grid now falls into a simplex and the noise value of that point is a summation of the contributions of the nodes at the three corners of the simplex. The point also lies within one of the original square cells in the grid, so there is a fourth node for that cell. However, we arrange that the contribution of each node falls away to zero at the edge of the simplex. The result of this is that of the 4 nodes, the one which is furthest away from the point (after skewing) makes no contribution to the result.
+
+![Detail of the calculations of a single cell](https://github.com/david-c14/media/blob/master/noise_grid_cell.svg)
+
+For a given point in the gradient space we can determine which rectangular grid cell the point falls into. The point is depicted as a small circle. The point and corresponding grid are skewed into a pair of equilateral triangles. 
+
+Each node of the has an associated randomly chosen gradient vector (depicted in blue), and there is a corresponding displacement vector between the node and the point (depicted in red). To calculate the contribution each node provides to the noise value for that point in space: 
+- we first calculate the dot product between the gradient vector and the displacement vector.
+- Then we adjust this by some function of the magnitude of the displacement vector so that the contribution falls away as the point is further from the node.
+
+If we assume that the length of the grid square edge is 1, then the corresponding edges of the simplices are also 1. If we arrange for the displacement function to fall to zero at a distance of <img src="https://render.githubusercontent.com/render/math?math={\scriptscriptstyle \frac{1}{\sqrt{2}}}">
