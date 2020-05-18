@@ -20,4 +20,68 @@ The SN-101 algorithm differs from 2D simplex noise in the following ways:
 ## Code
 
 ```C++
+	struct Gridcell {
+		float llx;// x-coord lower left
+		float lrx;// x-coord lower right
+		float ulx;// x-coord upper left
+		float urx;// x-coord upper right
+		float lly;// y-coord lower left
+		float lry;// y-coord lower right
+		float uly;// y-coord upper left
+		float ury;// y-coord upper right
+	};
 
+	const unsigned int maxGridWidth = 16;
+
+	float sineLookup[16] = {
+		0.195090322016128f,
+		0.555570233019602f,
+		0.831469612302545f,
+		0.980785280403230f,
+		0.980785280403230f,
+		0.831469612302545f,
+		0.555570233019602f,
+		0.195090322016128f,
+		-0.195090322016128f,
+		-0.555570233019602f,
+		-0.831469612302545f,
+		-0.980785280403230f,
+		-0.980785280403230f,
+		-0.831469612302545f,
+		-0.555570233019602f,
+		-0.195090322016128f
+	};
+
+	alignas(64) Gridcell grid[maxGridWidth];
+	__m128i lfsr;
+	int effectiveGridWidth = 4.0f;
+	float x = 0.0f;
+	float y = 0.0f;
+
+	inline float noiseFunction(float xoffset)
+	{
+		int cell = (int)xoffset;
+		xoffset = xoffset - cell;
+		cell %= effectiveGridWidth;
+
+		__m128 dvX = _mm_set_ps(xoffset - 1.0f, xoffset, xoffset - 1.0f, xoffset);
+		__m128 dvY = _mm_set_ps(y - 1.0f, y - 1.0f, y, y);
+
+		dvY = _mm_mul_ps(dvY, _mm_set1_ps(0.5f));
+		dvX = _mm_sub_ps(dvX, dvY);
+		dvY = _mm_mul_ps(dvY, _mm_set1_ps(1.73205080757f));
+
+		__m128 dot = _mm_add_ps(_mm_mul_ps(dvX, _mm_load_ps(&(grid[cell].llx))), _mm_mul_ps(dvY, _mm_load_ps(&(grid[cell].lly))));
+
+		dvX = _mm_mul_ps(dvX, dvX);
+		dvY = _mm_mul_ps(dvY, dvY);
+		dvX = _mm_sub_ps(_mm_set1_ps(0.75f), _mm_add_ps(dvX, dvY));
+		dvX = _mm_max_ps(dvX, _mm_set1_ps(0.0f));
+		dvX = _mm_mul_ps(dvX, dvX);
+		dvX = _mm_mul_ps(dvX, dvX);
+		dvX = _mm_mul_ps(dvX, dot);
+		alignas(16) float nodes[4];
+		_mm_store_ps(nodes, dvX);
+		return (nodes[0] + nodes[1] + nodes[2] + nodes[3]);
+	}
+```
