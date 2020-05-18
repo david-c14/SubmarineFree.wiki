@@ -85,3 +85,11 @@ The SN-101 algorithm differs from 2D simplex noise in the following ways:
 		return (nodes[0] + nodes[1] + nodes[2] + nodes[3]);
 	}
 ```
+
+## Algorithm
+
+![Path through the gradient space](https://github.com/david-c14/media/blob/master/noise_path.svg)
+
+We define a rectangular grid, and at each node specify a gradient in a random direction. As the algorith proceeds it will follow the red path. The speed of motion in the x direction (left to right) is controlled by the 1V/oct input to the device, and is scaled such that an input at 0V will move 261.625 grid square every second. (i.e. middle C).  The speed of motion in the y direction (upwards) is controlled by the evolution input to the device, and is constrained to be non-negative. When the evolution is 0, there is no upward motion and the resulting waveform repeats every time that the path wraps from the right-hand edge back to the left. A positive evolution results in a waveform which changes over time.
+
+Because the evolution value is constrained, the algorithm tracks only 1 row of grid squares. Once the path reaches the top of the row, the gradients from the nodes at the top of the row are copied down to the bottom nodes, and a new set of gradients are randomly selected for the nodes at the top. In this way a random grid of fixed width, but infinite length is simulated. If evolution were not constrained in this way, it would be possible to move back down the grid, and there would be a need to remember all the previous random node values.
