@@ -2,3 +2,4 @@
 - [Examining the fast sine approximations](Examining-The-Fast-Sine-Approximations)
 - [Refactoring the sine approximation for specific use-cases](Refactoring-the-SSE-sine-approximation)
 - [Parallel random number generation using SSE](Parallel-random-number-generator)
+- [The smooth noise algorithm SN-101](Smooth-noise)
