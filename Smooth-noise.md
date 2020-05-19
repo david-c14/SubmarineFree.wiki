@@ -21,16 +21,19 @@ The SN-101 algorithm differs from 2D simplex noise in the following ways:
 ## Algorithm
 
 ![Path through the gradient space](https://github.com/david-c14/media/blob/master/noise_path.svg)
+*figure 1.*
 
 We define a rectangular grid, and at each node specify a gradient in a random direction. As the algorith proceeds it will follow the red path. The speed of motion in the x direction (left to right) is controlled by the 1V/oct input to the device, and is scaled such that an input at 0V will move 261.625 grid square every second. (i.e. middle C).  The speed of motion in the y direction (upwards) is controlled by the evolution input to the device, and is constrained to be non-negative. When the evolution is 0, there is no upward motion and the resulting waveform repeats every time that the path wraps from the right-hand edge back to the left. A positive evolution results in a waveform which changes over time.
 
 Because the evolution value is constrained, the algorithm tracks only 1 row of grid squares. Once the path reaches the top of the row, the gradients from the nodes at the top of the row are copied down to the bottom nodes, and a new set of gradients are randomly selected for the nodes at the top. In this way a random grid of fixed width, but infinite length is simulated. If evolution were not constrained in this way, it would be possible to move back down the grid, and there would be a need to remember all the previous random node values.
 
 ![Skew rectangular grid to simplex grid](https://github.com/david-c14/media/blob/master/noise_grid_row.svg)
+*figure 2.*
 
 A single row of the rectangular grid, can be skewed into a row of 2D simplices (equilateral triangles). By doing this, any point in the rectangular grid now falls into a simplex and the noise value of that point is a summation of the contributions of the nodes at the three corners of the simplex. The point also lies within one of the original square cells in the grid, so there is a fourth node for that cell. However, we arrange that the contribution of each node falls away to zero at the edge of the simplex. The result of this is that of the 4 nodes, the one which is furthest away from the point (after skewing) makes no contribution to the result.
 
 ![Detail of the calculations of a single cell](https://github.com/david-c14/media/blob/master/noise_grid_cell.svg)
+*figure 3.*
 
 For a given point in the gradient space we can determine which rectangular grid cell the point falls into. The point is depicted as a small circle. The point and corresponding grid are skewed into a pair of equilateral triangles. 
 
@@ -114,3 +117,26 @@ The `Gridcell` structure contains the 8 floating point values which represent th
 The `sineLookup` is a table of 16 sine values. Starting with sin(π/16) and proceeding in increments of π/8; 16 values evenly distributed around a circle but with neither horizontal, vertical nor primary diagonal values present. This table is used directly to lookup x values when new gradient vectors are required, and the same lookup into the table, rotated through 4 places gives a cosine value. Then result is that every gradient vector selected by this process is a unit vector.
 
 `grid[maxGridWidth]` is a representation of a single row of the gradient space. As explained above, only a single row of grid cells is required because the direction of travel through the space is restricted. The space is 16 cells wide. Every node value is duplicated within this arrangement, the right node values of a cell are also found as the left node values in the previous cell. (The extreme nodes are also duplicated, so that the noise is continuous as the path wraps from the right hand edge to the left.)  This duplication means that the SSE code can always work with a set of values which align with 16-byte memory boundaries.  In fact the array is aligned to 64-byte boundaries; this ensures that both the x and y values will fall within the same cache-line, useful since both will be by the calculation, but other cells will not.
+
+`lfsr` is a parallelised random number generator as described in [another article](Parallel-random-number-generator)
+
+The noise function operates on the x and y values of a point in the gradient space, and returns a value for the noise at that point. Because the SN-101 devices can produce fractal noise by adding in harmonic signals, the function operates on a x value passed into it as `xoffset`. It may be called several times, each time to produce a different harmonic. The y value however is always the same for each of these harmonic signals and so is accessed directly.
+
+`cell` is the integer value of `xoffset` and after modulo reduction to the current width of the gradient space; it is used as a lookup into the `grid` array. `xoffset` is then reduced to its fractional component. `xoffset` and `y` now represent a point within the selected cell.
+
+registers `dvX` and `dvY` are loaded with the distances from `xoffset` and `y` to the corners of the cell. They now represent the 4 displacement vectors from the square cell corners to the point of interest.
+
+`dvX` and `dvY` are now skewed. They now reflect the displacement vectors to the point of interest within the simplex grid cell (the red arrows in figure 3.)
+
+`dot` is the dot product of these displacement vectors and the gradient vectors stored in the `grid` array. The x and y gradient vector values from the selected cell in the array are loaded, multiplied by `dvX` and `dvY` respectively and then summed.
+
+<div align="center">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \overrightarrow{g} \cdot \overrightarrow{d} = g_x \times d_x %2B g_y \times d_y }">
+<br /><br />
+</div>
+
+`dvX` and `dvY` are multiplied by themselves and added together. This gives the square of the magnitude of the displacement vector. This is then subtracted from 3/4, and clamped to zero if it goes negative. This is the term that ensures that the closer the point of interest is to a node, the more influence that node has on the output. But the influence falls to zero beyond the boundaries of the simplex.
+
+This contribution weighting is squared twice more to give a sharp *x<sup>8</sup>* exponential drop-off; and then it is multiplied by the dot product.  Finally the contributions from each of the 4 grid cells are summed.
+
+The result is normalised outside of this function after all the harmonics are summed.
