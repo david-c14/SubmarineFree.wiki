@@ -108,3 +108,9 @@ If we assume that the length of the grid square edge is 1, then the correspondin
 		return (nodes[0] + nodes[1] + nodes[2] + nodes[3]);
 	}
 ```
+
+The `Gridcell` structure contains the 8 floating point values which represent the gradient vectors at the 4 corners of a grid cell. They are arranged in a particular fashion. All four x values are given first followed by the four y values in the same order. This is to allow the 4 fold SSE calculations on the x and y values, and subsequently to allow the correct calculation of vector magnitudes and dot products, where it is necessary to associate each pair of x and y values.
+
+The `sineLookup` is a table of 16 sine values. Starting with sin(π/16) and proceeding in increments of π/8; 16 values evenly distributed around a circle but with neither horizontal, vertical nor primary diagonal values present. This table is used directly to lookup x values when new gradient vectors are required, and the same lookup into the table, rotated through 4 places gives a cosine value. Then result is that every gradient vector selected by this process is a unit vector.
+
+`grid[maxGridWidth]` is a representation of a single row of the gradient space. As explained above, only a single row of grid cells is required because the direction of travel through the space is restricted. The space is 16 cells wide. Every node value is duplicated within this arrangement, the right node values of a cell are also found as the left node values in the previous cell. (The extreme nodes are also duplicated, so that the noise is continuous as the path wraps from the right hand edge to the left.)  This duplication means that the SSE code can always work with a set of values which align with 16-byte memory boundaries.  In fact the array is aligned to 64-byte boundaries; this ensures that both the x and y values will fall within the same cache-line, useful since both will be by the calculation, but other cells will not.
