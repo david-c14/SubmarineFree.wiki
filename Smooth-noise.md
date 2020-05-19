@@ -1,7 +1,5 @@
 # The smooth noise algorithm in the SN-101
 
-*This is a work in progress*
-
 ## Abstract
 
 The SN-101 generates a random waveform with an associated fundamental frequency, but with random peaks and troughs. It borrows heavily from Ken Perlin's [simplex noise algorithm](https://en.wikipedia.org/wiki/Simplex_noise) but is significantly modified in a few aspects to improve efficiency where the downsides are not significant for this use-case. 
