@@ -17,6 +17,29 @@ The SN-101 algorithm differs from 2D simplex noise in the following ways:
 - The skew transformation is simplified. This is possible because the algorithm can only traverse the gradient space in one direction, and therefore it is feasible to maintain a small window of the gradient space and discard regions once the algorithm has progressed.
 - The simplex determination step (figuring out which simplex applies to a given point in a 2D hypercube) is not necessary. In the non-parallel algorithm this step reduces the number of nodes to be calculated. However in the 2D case using SSE, 4 nodes can be calculated as quickly as 3. The contribution of the extra node falls to 0 automatically and so all 4 nodes can be calculated in parallel and summed.
 
+
+## Algorithm
+
+![Path through the gradient space](https://github.com/david-c14/media/blob/master/noise_path.svg)
+
+We define a rectangular grid, and at each node specify a gradient in a random direction. As the algorith proceeds it will follow the red path. The speed of motion in the x direction (left to right) is controlled by the 1V/oct input to the device, and is scaled such that an input at 0V will move 261.625 grid square every second. (i.e. middle C).  The speed of motion in the y direction (upwards) is controlled by the evolution input to the device, and is constrained to be non-negative. When the evolution is 0, there is no upward motion and the resulting waveform repeats every time that the path wraps from the right-hand edge back to the left. A positive evolution results in a waveform which changes over time.
+
+Because the evolution value is constrained, the algorithm tracks only 1 row of grid squares. Once the path reaches the top of the row, the gradients from the nodes at the top of the row are copied down to the bottom nodes, and a new set of gradients are randomly selected for the nodes at the top. In this way a random grid of fixed width, but infinite length is simulated. If evolution were not constrained in this way, it would be possible to move back down the grid, and there would be a need to remember all the previous random node values.
+
+![Skew rectangular grid to simplex grid](https://github.com/david-c14/media/blob/master/noise_grid_row.svg)
+
+A single row of the rectangular grid, can be skewed into a row of 2D simplices (equilateral triangles). By doing this, any point in the rectangular grid now falls into a simplex and the noise value of that point is a summation of the contributions of the nodes at the three corners of the simplex. The point also lies within one of the original square cells in the grid, so there is a fourth node for that cell. However, we arrange that the contribution of each node falls away to zero at the edge of the simplex. The result of this is that of the 4 nodes, the one which is furthest away from the point (after skewing) makes no contribution to the result.
+
+![Detail of the calculations of a single cell](https://github.com/david-c14/media/blob/master/noise_grid_cell.svg)
+
+For a given point in the gradient space we can determine which rectangular grid cell the point falls into. The point is depicted as a small circle. The point and corresponding grid are skewed into a pair of equilateral triangles. 
+
+Each node of the has an associated randomly chosen gradient vector (depicted in blue), and there is a corresponding displacement vector between the node and the point (depicted in red). To calculate the contribution each node provides to the noise value for that point in space: 
+- we first calculate the dot product between the gradient vector and the displacement vector.
+- Then we adjust this by some function of the magnitude of the displacement vector so that the contribution falls away as the point is further from the node.
+
+If we assume that the length of the grid square edge is 1, then the corresponding edges of the simplices are also 1. If we arrange for the displacement function to fall to zero at a distance of <img src="https://render.githubusercontent.com/render/math?math=\frac{\sqrt{3}}{2}">, then the contribution of any node outside of the simplex is 0 and we can restrict our calculations just to the bounding simplex (or indeed grid cell) and not worry about anything further afield.
+
 ## Code
 
 ```C++
@@ -85,25 +108,3 @@ The SN-101 algorithm differs from 2D simplex noise in the following ways:
 		return (nodes[0] + nodes[1] + nodes[2] + nodes[3]);
 	}
 ```
-
-## Algorithm
-
-![Path through the gradient space](https://github.com/david-c14/media/blob/master/noise_path.svg)
-
-We define a rectangular grid, and at each node specify a gradient in a random direction. As the algorith proceeds it will follow the red path. The speed of motion in the x direction (left to right) is controlled by the 1V/oct input to the device, and is scaled such that an input at 0V will move 261.625 grid square every second. (i.e. middle C).  The speed of motion in the y direction (upwards) is controlled by the evolution input to the device, and is constrained to be non-negative. When the evolution is 0, there is no upward motion and the resulting waveform repeats every time that the path wraps from the right-hand edge back to the left. A positive evolution results in a waveform which changes over time.
-
-Because the evolution value is constrained, the algorithm tracks only 1 row of grid squares. Once the path reaches the top of the row, the gradients from the nodes at the top of the row are copied down to the bottom nodes, and a new set of gradients are randomly selected for the nodes at the top. In this way a random grid of fixed width, but infinite length is simulated. If evolution were not constrained in this way, it would be possible to move back down the grid, and there would be a need to remember all the previous random node values.
-
-![Skew rectangular grid to simplex grid](https://github.com/david-c14/media/blob/master/noise_grid_row.svg)
-
-A single row of the rectangular grid, can be skewed into a row of 2D simplices (equilateral triangles). By doing this, any point in the rectangular grid now falls into a simplex and the noise value of that point is a summation of the contributions of the nodes at the three corners of the simplex. The point also lies within one of the original square cells in the grid, so there is a fourth node for that cell. However, we arrange that the contribution of each node falls away to zero at the edge of the simplex. The result of this is that of the 4 nodes, the one which is furthest away from the point (after skewing) makes no contribution to the result.
-
-![Detail of the calculations of a single cell](https://github.com/david-c14/media/blob/master/noise_grid_cell.svg)
-
-For a given point in the gradient space we can determine which rectangular grid cell the point falls into. The point is depicted as a small circle. The point and corresponding grid are skewed into a pair of equilateral triangles. 
-
-Each node of the has an associated randomly chosen gradient vector (depicted in blue), and there is a corresponding displacement vector between the node and the point (depicted in red). To calculate the contribution each node provides to the noise value for that point in space: 
-- we first calculate the dot product between the gradient vector and the displacement vector.
-- Then we adjust this by some function of the magnitude of the displacement vector so that the contribution falls away as the point is further from the node.
-
-If we assume that the length of the grid square edge is 1, then the corresponding edges of the simplices are also 1. If we arrange for the displacement function to fall to zero at a distance of <img src="https://render.githubusercontent.com/render/math?math=\frac{\sqrt{3}}{2}">, then the contribution of any node outside of the simplex is 0 and we can restrict our calculations just to the bounding simplex (or indeed grid cell) and not worry about anything further afield.
