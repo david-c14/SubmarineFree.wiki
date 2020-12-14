@@ -12,7 +12,7 @@ First, it might help to make sure that you understand the principle of the fast 
 
 The original code uses this approach, it calculates a 7th order polynomial. This diagram shows that polynomial (in pink), and the sine wave which it approximates (in blue).
 
-![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
+![7th Order Sine approximation](https://github.com/david-c14/media/blob/main/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
 
 Mathematically, this approximation is:
 
