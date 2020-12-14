@@ -35,7 +35,7 @@ A single row of the rectangular grid, can be skewed into a row of 2D simplices (
 
 For a given point in the gradient space we can determine which rectangular grid cell the point falls into. The point is depicted as a small circle. The point and corresponding grid are skewed into a pair of equilateral triangles. 
 
-Each node of the has an associated randomly chosen gradient vector (depicted in blue), and there is a corresponding displacement vector between the node and the point (depicted in red). To calculate the contribution each node provides to the noise value for that point in space: 
+Each node of the grid has an associated randomly chosen gradient vector (depicted in blue), and there is a corresponding displacement vector between the node and the point (depicted in red). To calculate the contribution each node provides to the noise value for that point in space: 
 - we first calculate the dot product between the gradient vector and the displacement vector.
 - Then we adjust this by some function of the magnitude of the displacement vector so that the contribution falls away as the point is further from the node.
 
