@@ -35,7 +35,7 @@ What if we just work it out to the 7th order term:
 
 Figure 1 shows what that looks like.
 
-![7th Order Sine approximation](https://github.com/david-c14/media/blob/master/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
+![7th Order Sine approximation](https://github.com/david-c14/media/blob/main/500px-Taylorsine.png "Image copyright Riojajar\~commonswiki released into the public domain")
 *figure 1*
 
 The pink line shows the graph of the polynomial truncated to the *x*<sup>7</sup> term. The blue line of course shows the sine curve that we want to approximate. We can see from this curve that even this short polynomial tracks the desired curve pretty well and only starts to diverge noticeably just before we reach &pi;
@@ -44,7 +44,7 @@ If we were satisfied with a **very** rough approximation, this might do us. Beca
 
 Instead, let's take a closer look at the sine curve itself.
 
-![Sections of a Sine Wave](https://github.com/david-c14/media/blob/master/Sine_cosine_plot.svg?v3)
+![Sections of a Sine Wave](https://github.com/david-c14/media/blob/main/Sine_cosine_plot.svg?v3)
 *figure 2*
 
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
