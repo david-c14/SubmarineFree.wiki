@@ -36,7 +36,7 @@ The function `advanceLFSR` advances the LFSR by a single step.
 - We shift the subregisters to the left one place, filling in the LSB with 0.
 - After the shift, we can apply the bitmask to flip the taps in those subregisters which just shifted out a 1.
 
-Most descriptions of an Galois form LFSR would shift the bits down from the most significant toward the least significant, and would feed the least significant bit into the XOR circuitry. However, testing for the LSB would require at least one additional instruction; comparing the entire subregister value with zero gives us simpler way of setting a bitmask. The result of this is that we have to shift the bits up the register, toward the MSB, and we have to reverse the selected tapping bits such that our taps of 16, 15, 13 and 4 are rendered as `0x100B` and not as `0xD004`
+Most descriptions of an Galois form LFSR would shift the bits down from the most significant toward the least significant, and would feed the least significant bit into the XOR circuitry. However, testing for the LSB would require at least one additional instruction; comparing the entire subregister value with zero gives us simpler way of setting a bitmask. The result of this is that we have to shift the bits up the register, toward the MSB, and we have to reverse the selected tapping bits such that our taps of 16, 15, 13 and 4 are rendered as `0x100B` and not as `0xD008`
 
 In the SN-101 module, when new random numbers are required, they will be used to access a 16-entry lookup table. The LFSR is advanced 4 times, and the lowest 4 bits of the subregisters are used to access the LUT. In this way 8 new 4-bit random numbers are generated very quickly.
 
