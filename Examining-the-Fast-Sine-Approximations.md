@@ -82,7 +82,7 @@ The blue curve is octants 1 and 2. Notice that it has the same shape as the gree
 
 Now let's consider the pink section of the curve. It has exactly the same shape below the line, as the first part of the curve has above the line. So if we take octants 3 to 6 to be equivalent to the red and blue octants that we have already derived, but reflected in the *x*-axis; then we can calculate these by multiplying the result by -1.
 
-Now we have the essence of the algorithm. For any given value of *x* we can deal with negative values of *x* by flipping the sign before and after the calculation, reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between 0 and &frac14;&pi; and then possibly reflecting it.
+Now we have the essence of the algorithm. For any given value of *x* we can deal with negative values of *x* by flipping the sign before and after the calculation, reduce it down to fit within a single cycle between 0 and 2&pi;. Then if we determine which octant *x* lies within, we can calculate a value for it from either the sine approximation, or the cosine approximation between -&frac14;&pi; and &frac14;&pi; and then possibly reflecting it.
 
 ## 2. Single Precision Floating Point Implementation
 
