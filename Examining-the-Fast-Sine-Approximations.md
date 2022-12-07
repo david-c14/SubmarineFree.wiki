@@ -22,7 +22,7 @@ However an infinite polynomial would take an infinite amount of computing power 
 Let's take a look at that polynomial:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots">
 <br /><br />
 </div>
 
@@ -49,7 +49,7 @@ Instead, let's take a closer look at the sine curve itself.
 
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
 
-Can we restrict our calculations to just that part of the curve between -&pi;/4 and &pi;/4; the red part of the curve? If we stick this close to the origin, the accuracy of our truncated polynomial in remarkable. Let's try to do that.
+Can we restrict our calculations to just that part of the curve between -&pi;/4 and &pi;/4; the red part of the curve? If we stick this close to the origin, the accuracy of our truncated polynomial is remarkable. Let's try to do that.
 
 Notice that the entirety of the curve to the right of the origin, is equivalent to the curve to the left of the origin, but upside down. This is perhaps easier to see if you start with the red section of the curve, and then work outwards. In fact this equality holds true:
 
