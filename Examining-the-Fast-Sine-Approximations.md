@@ -21,17 +21,11 @@ However an infinite polynomial would take an infinite amount of computing power 
 
 Let's take a look at that polynomial:
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: \mathrm{for} \, \mathrm{all} x">
-<br /><br />
-</div>
+$${\displaystyle \mathrm{sin} \\, x = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n + 1)!}x^{2n + 1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} } \cdots $$
 
 What if we just work it out to the 7th order term:
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\displaystyle x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}">
-<br /><br />
-</div>
+$$\displaystyle x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!}$$
 
 Figure 1 shows what that looks like.
 
@@ -53,19 +47,13 @@ Can we restrict our calculations to just that part of the curve between -&pi;/4 
 
 Notice that the entirety of the curve to the right of the origin, is equivalent to the curve to the left of the origin, but upside down. This is perhaps easier to see if you start with the red section of the curve, and then work outwards. In fact this equality holds true:
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x = - \mathrm{sin} (-x)}">
-<br /><br />
-</div>
+$${\displaystyle \mathrm{sin} \\, x = - \mathrm{sin} (-x)}$$
 
 So anything to the left of the origin can be handled as though it were to the right. If *x* is negative, then we can flip the sign of *x* to positive, and then flip the sign of the final result to compensate.
 
 And because the sine curve is cyclical, anything to the right of 2&pi; can be handled if we reduce x by modulo 2&pi;
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x = \mathrm{sin} (x - 2n\pi)}">
-<br /><br />
-</div>
+$${\displaystyle \mathrm{sin} \\, x = \mathrm{sin} (x - 2n\pi)}$$
 
 So we need to be able to calculate all parts of the curve between 0 and 2&pi;, ideally just using the polynomial between -&pi;/4 and &pi;/4.
 
@@ -75,10 +63,7 @@ The red curve, which is the sine approximation between -&pi;/4 and &pi;/4 is oct
 
 The blue curve is octants 1 and 2. Notice that it has the same shape as the green curve. This green curve is the cosine of *x* because of course the cosine of *x* is just the sine of *x* phase shifted by &pi;/2. And it just so happens that there is an equally good Taylor series for cosine curves.
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{cos} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \: = \: 1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} } \: \cdots">
-<br /><br />
-</div>
+$${\displaystyle \mathrm{cos} \\, x \\, = \\, \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} \\, = \\, 1 - \frac{x^2}{2!} + \frac{x^4}{4!} } \\, \cdots$$
 
 Now let's consider the pink section of the curve. It has exactly the same shape below the line, as the first part of the curve has above the line. So if we take octants 3 to 6 to be equivalent to the red and blue octants that we have already derived, but reflected in the *x*-axis; then we can calculate these by multiplying the result by -1.
 
@@ -193,22 +178,22 @@ The function itself:
 
 | step | result |
 |---|---|
-| 1/8! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{8!}"> |
-| multiply by *z* (which is *x*<sup>2</sup>) and add -1/6! | <img src="https://render.githubusercontent.com/render/math?math=-\frac{1}{6!} %2B \frac{x^2}{8!}"> |
-| multiply by *z* and add 1/4! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{4!} - \frac{x^2}{6!} %2B \frac{x^4}{8!}"> |
-| multiply by ***z***<sup>2<sup> | <img src="https://render.githubusercontent.com/render/math?math=\frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
-| subtract *z*/2 | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^2}{2!} %2B \frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
-| add 1 | <img src="https://render.githubusercontent.com/render/math?math=1 - \frac{x^2}{2!} %2B \frac{x^4}{4!} - \frac{x^6}{6!} %2B \frac{x^8}{8!}"> |
+| 1/8! | $\frac{1}{8!}$ |
+| multiply by *z* (which is *x*<sup>2</sup>) and add -1/6! | $-\frac{1}{6!} + \frac{x^2}{8!}$ |
+| multiply by *z* and add 1/4! | $\frac{1}{4!} - \frac{x^2}{6!} + \frac{x^4}{8!}$ |
+| multiply by ***z***<sup>2<sup> | $\frac{x^4}{4!} - \frac{x^6}{6!} + \frac{x^8}{8!}$ |
+| subtract *z*/2 | $- \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \frac{x^8}{8!}$ |
+| add 1 | $1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \frac{x^8}{8!}$ |
 
 - The sine calculation is
 
 |step|result|
 |---|---|
-| -1/7! | <img src="https://render.githubusercontent.com/render/math?math=- \frac{1}{7!}"> |
-| multiply by *z* and add 1/5! | <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{5!} - \frac{x^2}{7!}"> |
-| multiply by *z* and add -1/3! | <img src="https://render.githubusercontent.com/render/math?math=- \frac{1}{3!} %2B \frac{x^2}{5!} - \frac{x^4}{7!}"> |
-| multiply by *z* and by *x* | <img src="https://render.githubusercontent.com/render/math?math=- \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}"> |
-| add *x* | <img src="https://render.githubusercontent.com/render/math?math=x - \frac{x^3}{3!} %2B \frac{x^5}{5!} - \frac{x^7}{7!}"> |
+| -1/7! | $- \frac{1}{7!}$ |
+| multiply by *z* and add 1/5! | $\frac{1}{5!} - \frac{x^2}{7!}$ |
+| multiply by *z* and add -1/3! | $- \frac{1}{3!} + \frac{x^2}{5!} - \frac{x^4}{7!}$ |
+| multiply by *z* and by *x* | $- \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!}$ |
+| add *x* | $x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!}$ |
 
 - Finally if `sign` is negative, flip the sign of the result.
 
