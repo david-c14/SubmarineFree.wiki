@@ -128,10 +128,7 @@ registers `dvX` and `dvY` are loaded with the distances from `xoffset` and `y` t
 
 `dot` is the dot product of these displacement vectors and the gradient vectors stored in the `grid` array. The x and y gradient vector values from the selected cell in the array are loaded, multiplied by `dvX` and `dvY` respectively and then summed.
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \overrightarrow{g} \cdot \overrightarrow{d} = g_x \times d_x %2B g_y \times d_y }">
-<br /><br />
-</div>
+$${\displaystyle \overrightarrow{g} \cdot \overrightarrow{d} = g_x \times d_x + g_y \times d_y }$$
 
 `dvX` and `dvY` are multiplied by themselves and added together. This gives the square of the magnitude of the displacement vector. This is then subtracted from 3/4, and clamped to zero if it goes negative. This is the term that ensures that the closer the point of interest is to a node, the more influence that node has on the output. But the influence falls to zero beyond the boundaries of the simplex.
 
