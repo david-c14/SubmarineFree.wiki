@@ -49,7 +49,7 @@ Instead, let's take a closer look at the sine curve itself.
 
 Figure 2 shows a sine curve, and I have highlighted some sections in different colors. 
 
-Can we restrict our calculations to just that part of the curve between -&pi;/4 and &pi;/4; the red part of the curve? If we stick this close to the origin, the accuracy of our truncated polynomial in remarkable. Let's try to do that.
+Can we restrict our calculations to just that part of the curve between -&pi;/4 and &pi;/4; the red part of the curve? If we stick this close to the origin, the accuracy of our truncated polynomial is remarkable. Let's try to do that.
 
 Notice that the entirety of the curve to the right of the origin, is equivalent to the curve to the left of the origin, but upside down. This is perhaps easier to see if you start with the red section of the curve, and then work outwards. In fact this equality holds true:
 
