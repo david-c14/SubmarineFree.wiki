@@ -22,7 +22,7 @@ However an infinite polynomial would take an infinite amount of computing power 
 Let's take a look at that polynomial:
 
 <div align="center">
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \:">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle \mathrm{sin} x \: = \: \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n %2B 1)!}x^{2n %2B 1} \: = \: x - \frac{x^3}{3!} %2B \frac{x^5}{5!} } \: \cdots \: ">
 <br /><br />
 </div>
 
